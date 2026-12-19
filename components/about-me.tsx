@@ -17,7 +17,7 @@ export default function AboutMe() {
           className="relative aspect-[3/4] w-full max-w-md mx-auto"
         >
           <Image
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202024-12-20%20at%201.32.52%20AM-GFtqfEu4DAD9l6pzKXkyEXNl73xRaK.jpeg"
+            src="/profile.jpg"
             alt={t.aboutMe?.profileAlt}
             fill
             className="object-cover rounded-2xl"
