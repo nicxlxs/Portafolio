@@ -66,6 +66,19 @@ export const projectsData: Project[] = [
     featured: true
   },
   {
+    id: 54,
+    title: "GeoEntry",
+    description: {
+      es: "Sistema IoT de hogar inteligente que se activa cuando te acercas: verifica tu proximidad por geolocalización para abrir la cerradura electrónica y controlar iluminación, temperatura y aromatizadores. Incluye app web, app móvil, API REST y una API edge para dispositivos IoT.",
+      en: "Smart home IoT system that activates as you approach: it checks your proximity through geolocation to unlock the electronic lock and control lighting, temperature and air fresheners. Includes a web app, mobile app, REST API and an edge API for IoT devices."
+    },
+    image: "/projects/geoentry.png",
+    tags: ["React", "NestJS", "React Native", "Flask", "Supabase"],
+    link: "https://geoentry-frontend-flax.vercel.app/login",
+    github: "https://github.com/Geoentry-Enterprise",
+    featured: true
+  },
+  {
     id: 4,
     title: "Smart Garden",
     description: {

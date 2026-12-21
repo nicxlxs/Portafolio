@@ -12,7 +12,7 @@ export default function Projects() {
   const { language } = useLanguage()
 
   // Get only featured projects
-  const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 4)
+  const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 6)
   const description = language
 
   return (
