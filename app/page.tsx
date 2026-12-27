@@ -9,13 +9,11 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="container mx-auto px-4">
-        <AboutMe />
-        <Certifications />
-        <Skills />
-        <Projects />
-        <Contact />
-      </div>
+      <AboutMe />
+      <Projects />
+      <Skills />
+      <Certifications />
+      <Contact />
     </>
   )
 }

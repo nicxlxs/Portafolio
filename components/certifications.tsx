@@ -365,113 +365,114 @@ export default function Certifications() {
     }),
   }
 
-  return (
-    <section id="certifications" className="min-h-screen flex flex-col items-center justify-center py-20 px-4">
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">{t.certifications?.title}</h2>
-        <p className="text-gray-700 dark:text-gray-400 max-w-2xl mx-auto">
-          {t.certifications?.subtitle}
-        </p>
-      </motion.div>
+  const cert = currentCert
+  const total = certificationsData[selectedCategory].certificates.length
 
-      <div className="w-full max-w-6xl mx-auto">
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {Object.entries(certificationsData).map(([key, value]) => (
+  return (
+    <section id="certifications" className="relative px-5 py-32 md:px-10 md:py-48">
+      <div className="mx-auto max-w-7xl">
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mono mb-6 text-xs uppercase tracking-widest text-neutral-500"
+        >
+          (04) — {t.certifications?.title}
+        </motion.p>
+        <div className="mb-14 grid gap-6 md:grid-cols-2 md:items-end">
+          <h2 className="display text-[clamp(2.6rem,7.5vw,6.5rem)] text-neutral-100">
+            {t.certifications?.title}
+          </h2>
+          <p className="max-w-md text-neutral-500 md:justify-self-end">{t.certifications?.subtitle}</p>
+        </div>
+
+        <div className="mb-10 flex flex-wrap gap-2">
+          {Object.keys(certificationsData).map((key) => (
             <button
               key={key}
               onClick={() => {
                 setSelectedCategory(key as keyof typeof certificationsData)
                 setSelectedCert(0)
               }}
-              className={`flex items-center gap-2 px-6 py-3 rounded-full transition-all transform hover:scale-105 ${
+              className={`rounded-full border px-5 py-2.5 text-sm transition-colors ${
                 selectedCategory === key
-                  ? "bg-gray-900 text-white dark:bg-white dark:text-gray-900"
-                  : "bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/20"
+                  ? "border-white bg-white text-black"
+                  : "border-white/15 text-neutral-400 hover:border-white/40 hover:text-white"
               }`}
             >
-              {value.icon}
               {t.certifications?.categories?.[key]?.title ?? key}
             </button>
           ))}
         </div>
 
-        <div className="relative w-full max-w-4xl mx-auto">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden">
+        <div className="grid gap-8 md:grid-cols-[2fr_1fr]">
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-md border border-white/10 bg-[#0b0b0b]">
             <AnimatePresence initial={false} custom={direction}>
               <motion.div
-                key={selectedCert}
+                key={`${selectedCategory}-${selectedCert}`}
                 custom={direction}
                 variants={slideVariants}
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{
-                  x: { type: "spring", stiffness: 300, damping: 30 },
-                  opacity: { duration: 0.2 },
-                }}
+                transition={{ x: { type: "spring", stiffness: 300, damping: 32 }, opacity: { duration: 0.25 } }}
                 className="absolute inset-0"
               >
-                <div className="relative w-full h-full bg-gray-900 rounded-3xl overflow-hidden">
-                  <Image
-                    src={certificationsData[selectedCategory].certificates[selectedCert].image || "/placeholder.svg"}
-                    alt={certificationsData[selectedCategory].certificates[selectedCert].title}
-                    fill
-                    className="object-contain"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                    <h3 className="text-2xl font-bold text-white mb-1">
-                      {certificationsData[selectedCategory].certificates[selectedCert].title}
-                    </h3>
-                    <div className="flex justify-between items-center">
-                      <div>
-                        <p className="text-gray-300">
-                          {certificationsData[selectedCategory].certificates[selectedCert].institution}
-                        </p>
-                        <p className="text-gray-400">
-                          {formatDate(certificationsData[selectedCategory].certificates[selectedCert].date)}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-4">
-                        {certificationsData[selectedCategory].certificates[selectedCert].verifyUrl && (
-                          <a
-                            href={certificationsData[selectedCategory].certificates[selectedCert].verifyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors text-white"
-                          >
-                            {t.certifications?.verify} <ExternalLink className="w-4 h-4" />
-                          </a>
-                        )}
-                        {(currentCert.credential || currentCert.code) && (
-                          <p className="text-gray-400">
-                            {t.certifications?.credential}: {currentCert.credential ?? currentCert.code}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <Image
+                  src={cert.image || "/placeholder.svg"}
+                  alt={cert.title}
+                  fill
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  className="object-contain grayscale transition-[filter] duration-700 group-hover:grayscale-0"
+                />
               </motion.div>
             </AnimatePresence>
 
             <button
               onClick={handlePrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 hover:bg-black/70 text-white transition-colors z-10"
+              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-3 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-black"
               aria-label={t.certifications?.previousCert}
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               onClick={handleNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 hover:bg-black/70 text-white transition-colors z-10"
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-3 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-black"
               aria-label={t.certifications?.nextCert}
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="h-5 w-5" />
             </button>
+          </div>
+
+          <div className="flex flex-col justify-between gap-8">
+            <div>
+              <p className="mono mb-4 text-xs uppercase tracking-widest text-neutral-600">
+                {String(selectedCert + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </p>
+              <h3 className="serif-i text-3xl leading-tight text-neutral-100 md:text-4xl">{cert.title}</h3>
+              <dl className="mono mt-6 space-y-2 text-xs uppercase tracking-wider text-neutral-500">
+                {cert.institution && <div>{cert.institution}</div>}
+                <div>{formatDate(cert.date)}</div>
+                {(cert.credential || cert.code) && (
+                  <div className="break-all normal-case tracking-normal text-neutral-600">
+                    {t.certifications?.credential}: {cert.credential ?? cert.code}
+                  </div>
+                )}
+              </dl>
+            </div>
+            {cert.verifyUrl && (
+              <a
+                href={cert.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-neutral-200 transition-colors hover:bg-white hover:text-black"
+              >
+                {t.certifications?.verify} <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>
     </section>
   )
 }
-
