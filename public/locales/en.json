@@ -118,7 +118,11 @@
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@email.com",
     "messagePlaceholder": "Write your message...",
-    "subject": "Contact from your portfolio"
+    "subject": "Contact from your portfolio",
+    "sending": "Sending…",
+    "sent": "Message sent! I'll get back to you soon.",
+    "error": "Could not send. Try again or email me directly.",
+    "rateLimited": "Too many attempts. Please try again in a few minutes."
   },
   "footer": {
     "copyright": "My Portfolio. All rights reserved."

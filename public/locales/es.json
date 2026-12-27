@@ -118,7 +118,11 @@
     "namePlaceholder": "Tu nombre",
     "emailPlaceholder": "tu@correo.com",
     "messagePlaceholder": "Escribe tu mensaje...",
-    "subject": "Contacto desde tu portafolio"
+    "subject": "Contacto desde tu portafolio",
+    "sending": "Enviando…",
+    "sent": "¡Mensaje enviado! Te responderé pronto.",
+    "error": "No se pudo enviar. Inténtalo de nuevo o escríbeme por correo.",
+    "rateLimited": "Demasiados intentos. Prueba de nuevo en unos minutos."
   },
   "footer": {
     "copyright": "Mi Portafolio. Todos los derechos reservados."
