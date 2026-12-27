@@ -13,12 +13,34 @@ export interface Repo {
 
 export interface CaseStudy {
   academic?: boolean
+  /** Personal role and period, taken from the public CV */
+  role?: L
+  period?: L
+  contributions?: { es: string[]; en: string[] }
   highlights: { es: string[]; en: string[] }
   repos: Repo[]
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
   cargasafe: {
+    role: { es: "Software Engineer / Full-Stack Developer (IoT)", en: "Software Engineer / Full-Stack Developer (IoT)" },
+    period: { es: "Agosto – Diciembre 2025", en: "August – December 2025" },
+    contributions: {
+      es: [
+        "Diseñé e implementé una plataforma IoT end-to-end para monitoreo de cadena de frío, integrando sensores de temperatura, humedad, vibración y GPS.",
+        "Desarrollé el backend con Spring Boot bajo arquitectura Domain-Driven Design (DDD) para gestión de flotas, vehículos, dispositivos, viajes y alertas.",
+        "Construí el frontend web en Angular para dashboards operativos, monitoreo en tiempo real y gestión administrativa.",
+        "Desarrollé una aplicación móvil en Flutter para seguimiento de viajes activos y recepción de alertas.",
+        "Integré hardware embebido, Edge computing, APIs REST y clientes web/móvil, asegurando trazabilidad y confiabilidad de los datos.",
+      ],
+      en: [
+        "Designed and built an end-to-end IoT platform for cold-chain monitoring, integrating temperature, humidity, vibration and GPS sensors.",
+        "Built the backend with Spring Boot using Domain-Driven Design (DDD) for fleets, vehicles, devices, trips and alerts.",
+        "Built the Angular web frontend for operational dashboards, real-time monitoring and administration.",
+        "Built a Flutter mobile app to follow active trips and receive alerts.",
+        "Integrated embedded hardware, edge computing, REST APIs and web/mobile clients, ensuring data traceability and reliability.",
+      ],
+    },
     highlights: {
       es: [
         "Dashboard en tiempo real con métricas clave (KPI) y gráficos de incidentes.",
@@ -43,6 +65,11 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     repos: [
       {
+        name: "Los-Parkers-IoT",
+        url: "https://github.com/Los-Parkers-IoT",
+        note: { es: "Organización: backend, frontend, mobile y edge", en: "Organization: backend, frontend, mobile and edge" },
+      },
+      {
         name: "iot-solutions-development-cargasafe-frontend",
         url: "https://github.com/Los-Parkers-IoT/iot-solutions-development-cargasafe-frontend",
         lang: "TypeScript",
@@ -51,6 +78,20 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   connectly: {
+    role: { es: "Frontend Engineer (Python) & Algoritmos", en: "Frontend Engineer (Python) & Algorithms" },
+    period: { es: "Agosto – Diciembre 2024", en: "August – December 2024" },
+    contributions: {
+      es: [
+        "Implementé detección de comunidades con el algoritmo de Kosaraju sobre un grafo de relaciones e intereses.",
+        "Diseñé endpoints REST para relaciones y feed; estado global y composición de componentes en la UI.",
+        "Mejoré la afinidad del feed en pruebas A/B internas (más interacciones positivas).",
+      ],
+      en: [
+        "Implemented community detection with Kosaraju's algorithm over a graph of relationships and interests.",
+        "Designed REST endpoints for relationships and the feed; global state and component composition in the UI.",
+        "Improved feed affinity in internal A/B tests (more positive interactions).",
+      ],
+    },
     highlights: {
       es: ["Interfaz intuitiva pensada para la comunicación entre usuarios.", "Funciones avanzadas de networking."],
       en: ["Intuitive interface built for user-to-user communication.", "Advanced networking features."],
@@ -59,6 +100,16 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   nutrigain: {
     academic: true,
+    role: { es: "Líder de componentes / Analista (proyectos colaborativos académicos)", en: "Component Lead / Analyst (collaborative academic projects)" },
+    period: { es: "Marzo – Julio 2025", en: "March – July 2025" },
+    contributions: {
+      es: [
+        "Definí componentes UI/UX, pipeline de datos y criterios de aceptación; aseguré consistencia técnica y documental.",
+      ],
+      en: [
+        "Defined UI/UX components, the data pipeline and acceptance criteria; kept technical and documentation consistency.",
+      ],
+    },
     highlights: {
       es: [
         "Seguimiento de la ingesta calórica.",
@@ -142,6 +193,20 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "smart-garden": {
     academic: true,
+    role: { es: "Frontend Developer (Angular, Tailwind, REST)", en: "Frontend Developer (Angular, Tailwind, REST)" },
+    period: { es: "Agosto – Diciembre 2024", en: "August – December 2024" },
+    contributions: {
+      es: [
+        "Diseñé diagramas C4 (contexto, contenedores, componentes) y el modelo de datos; autenticación y rutas protegidas.",
+        "Construí una SPA educativa (cursos, foros, biblioteca) con componentes reutilizables y lazy loading.",
+        "Logré un prototipo navegable base para monetización por suscripción, validado en pruebas internas.",
+      ],
+      en: [
+        "Designed C4 diagrams (context, containers, components) and the data model; authentication and protected routes.",
+        "Built an educational SPA (courses, forums, library) with reusable components and lazy loading.",
+        "Delivered a navigable base prototype for subscription monetization, validated in internal tests.",
+      ],
+    },
     highlights: {
       es: ["Monitoreo y control automático de jardines inteligentes.", "Optimiza riego, temperatura y exposición solar."],
       en: ["Automatic monitoring and control of smart gardens.", "Optimizes irrigation, temperature and sun exposure."],

@@ -63,6 +63,37 @@ export default function AboutMe() {
             })}
           </p>
 
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-14 grid max-w-3xl gap-8 border-t border-white/10 pt-8 sm:grid-cols-2"
+          >
+            <div className="sm:col-span-2">
+              <p className="mono mb-3 text-[11px] uppercase tracking-widest text-neutral-500">{t.aboutMe?.educationTitle}</p>
+              <p className="display text-2xl text-neutral-100 md:text-3xl">{t.aboutMe?.school}</p>
+              <p className="mt-2 text-[15px] text-neutral-400">{t.aboutMe?.degree}</p>
+              <p className="mono mt-3 text-xs uppercase tracking-wider text-[var(--accent-2)]">
+                {t.aboutMe?.graduation} · {t.aboutMe?.location}
+              </p>
+            </div>
+            <div>
+              <p className="mono mb-3 text-[11px] uppercase tracking-widest text-neutral-500">{t.aboutMe?.languagesTitle}</p>
+              <p className="text-[15px] text-neutral-300">{t.aboutMe?.languages}</p>
+            </div>
+            <div>
+              <p className="mono mb-3 text-[11px] uppercase tracking-widest text-neutral-500">{t.aboutMe?.interestsTitle}</p>
+              <ul className="flex flex-wrap gap-2">
+                {(t.aboutMe?.interests as string[] | undefined)?.map((i) => (
+                  <li key={i} className="rounded-full border border-white/15 px-3 py-1 text-xs text-neutral-300">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+
           <dl className="mt-16 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
             {STATS.map((s) => (
               <div key={s.key}>

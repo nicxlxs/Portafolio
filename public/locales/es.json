@@ -21,7 +21,21 @@
     },
     "viewCV": "Ver CV",
     "openNewTab": "Abrir en pestaña nueva",
-    "loadingCV": "Cargando CV…"
+    "loadingCV": "Cargando CV…",
+    "educationTitle": "Formación",
+    "school": "Universidad Peruana de Ciencias Aplicadas (UPC)",
+    "degree": "B.Sc. Ingeniería de Software · Concentración en Desarrollo de Software",
+    "graduation": "Graduación prevista: diciembre 2026",
+    "location": "Lima, Perú",
+    "languagesTitle": "Idiomas",
+    "languages": "Español (nativo) · Inglés (intermedio–avanzado)",
+    "interestsTitle": "Intereses",
+    "interests": [
+      "Desarrollo web",
+      "IA aplicada",
+      "Arquitectura de software",
+      "Optimización de rendimiento"
+    ]
   },
   "certifications": {
     "title": "Certificaciones",
@@ -108,7 +122,10 @@
     "context": "Contexto",
     "back": "Todos los proyectos",
     "academic": "Proyecto académico (UPC)",
-    "noDetails": "Más detalles próximamente."
+    "noDetails": "Más detalles próximamente.",
+    "role": "Mi rol",
+    "period": "Periodo",
+    "contributions": "Mi aporte"
   },
   "contact": {
     "title": "Contacto",
