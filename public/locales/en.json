@@ -21,7 +21,21 @@
     },
     "viewCV": "View CV",
     "openNewTab": "Open in new tab",
-    "loadingCV": "Loading CV…"
+    "loadingCV": "Loading CV…",
+    "educationTitle": "Education",
+    "school": "Universidad Peruana de Ciencias Aplicadas (UPC)",
+    "degree": "B.Sc. Software Engineering · Software Development concentration",
+    "graduation": "Expected graduation: December 2026",
+    "location": "Lima, Peru",
+    "languagesTitle": "Languages",
+    "languages": "Spanish (native) · English (upper-intermediate)",
+    "interestsTitle": "Interests",
+    "interests": [
+      "Web development",
+      "Applied AI",
+      "Software architecture",
+      "Performance optimization"
+    ]
   },
   "certifications": {
     "title": "Certifications",
@@ -108,7 +122,10 @@
     "context": "Context",
     "back": "All projects",
     "academic": "Academic project (UPC)",
-    "noDetails": "More details coming soon."
+    "noDetails": "More details coming soon.",
+    "role": "My role",
+    "period": "Period",
+    "contributions": "What I built"
   },
   "contact": {
     "title": "Contact",

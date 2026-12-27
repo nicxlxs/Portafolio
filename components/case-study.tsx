@@ -23,6 +23,9 @@ export default function CaseStudy({ project, next }: { project: Project; next: P
   const study = caseStudies[project.slug]
   const color = project.color ?? "#2f6bff"
   const p = t.projects
+  const hasContrib = !!study?.contributions?.[language]?.length
+  const hasHighlights = !!study && study.highlights[language].length > 0
+  const num = (n: number) => String(n).padStart(2, "0")
 
   return (
     <article className="relative overflow-hidden px-5 pb-32 pt-32 md:px-10 md:pt-40">
@@ -80,6 +83,22 @@ export default function CaseStudy({ project, next }: { project: Project; next: P
           </motion.h2>
           <motion.div {...reveal}>
             <p className="display text-[clamp(1.4rem,3vw,2.4rem)] leading-[1.15] tracking-[-0.02em] text-neutral-100">{project.description[language]}</p>
+            {(study?.role || study?.period) && (
+              <dl className="mono mt-8 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 text-xs uppercase tracking-wider sm:grid-cols-2">
+                {study.role && (
+                  <div>
+                    <dt className="mb-1 text-neutral-500">{p?.role}</dt>
+                    <dd className="normal-case tracking-normal text-neutral-200">{study.role[language]}</dd>
+                  </div>
+                )}
+                {study.period && (
+                  <div>
+                    <dt className="mb-1 text-neutral-500">{p?.period}</dt>
+                    <dd className="normal-case tracking-normal text-neutral-200">{study.period[language]}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
             <div className="mt-8 flex flex-wrap gap-3">
               <Magnetic>
                 <a
@@ -104,10 +123,28 @@ export default function CaseStudy({ project, next }: { project: Project; next: P
           </motion.div>
         </div>
 
+        {hasContrib && study?.contributions && (
+          <div className="mx-auto mt-24 max-w-5xl">
+            <motion.h2 {...reveal} className="mono mb-10 text-xs uppercase tracking-widest text-neutral-500">
+              ({num(2)}) — {p?.contributions}
+            </motion.h2>
+            <ul className="border-t border-white/10">
+              {study.contributions[language].map((c, i) => (
+                <motion.li key={c} {...reveal} transition={{ ...reveal.transition, delay: i * 0.05 }} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-white/10 py-6 md:grid-cols-[4rem_1fr]">
+                  <span className="mono text-xs" style={{ color }}>
+                    {num(i + 1)}
+                  </span>
+                  <p className="text-[17px] leading-relaxed text-neutral-200 md:text-xl">{c}</p>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {study && study.highlights[language].length > 0 && (
           <div className="mx-auto mt-24 max-w-5xl">
             <motion.h2 {...reveal} className="mono mb-10 text-xs uppercase tracking-widest text-neutral-500">
-              (02) — {p?.highlights}
+              ({num(2 + (hasContrib ? 1 : 0))}) — {p?.highlights}
             </motion.h2>
             <ul className="grid gap-4 md:grid-cols-2">
               {study.highlights[language].map((h, i) => (
@@ -130,7 +167,7 @@ export default function CaseStudy({ project, next }: { project: Project; next: P
         {study && study.repos.length > 0 && (
           <div className="mx-auto mt-24 max-w-5xl">
             <motion.h2 {...reveal} className="mono mb-10 text-xs uppercase tracking-widest text-neutral-500">
-              (03) — {p?.components}
+              ({num(2 + (hasContrib ? 1 : 0) + (hasHighlights ? 1 : 0))}) — {p?.components}
             </motion.h2>
             <ul className="border-t border-white/10">
               {study.repos.map((r, i) => (
