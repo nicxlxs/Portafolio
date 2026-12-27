@@ -13,7 +13,12 @@
     "description": "Soy un estudiante apasionado de ingeniería de software con un fuerte interés en el desarrollo web y la creación de soluciones innovadoras. Me encanta aprender nuevas tecnologías y aplicarlas en proyectos desafiantes.",
     "downloadCV": "Descargar CV",
     "profileAlt": "Foto de perfil",
-    "cvFileName": "Nicolas_Vera_CV"
+    "cvFileName": "Nicolas_Vera_CV",
+    "stats": {
+      "projects": "Proyectos",
+      "certs": "Certificaciones",
+      "tech": "Tecnologías"
+    }
   },
   "certifications": {
     "title": "Certificaciones",

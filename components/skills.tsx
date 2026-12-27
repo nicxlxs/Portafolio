@@ -7,7 +7,7 @@ import VelocityMarquee from "@/components/velocity-marquee"
 const icon = (slug: string, variant = "original") =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${slug}/${slug}-${variant}.svg`
 
-const skillCategories = {
+export const skillCategories = {
   Frontend: [
     { name: "HTML", icon: icon("html5") },
     { name: "CSS", icon: icon("css3") },

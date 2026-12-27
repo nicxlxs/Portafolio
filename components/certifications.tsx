@@ -17,7 +17,7 @@ interface Certificate {
   verifyUrl?: string
 }
 
-const certificationsData: Record<
+export const certificationsData: Record<
   "blockchain" | "scrum" | "english" | "databases" | "excel" | "python" | "googleCloud",
   { icon: React.ReactNode; certificates: Certificate[] }
 > = {
