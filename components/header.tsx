@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -29,6 +29,8 @@ export default function Header() {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -38,9 +40,33 @@ export default function Header() {
   useEffect(() => {
     window.__lenis?.[open ? "stop" : "start"]()
     document.body.style.overflow = open ? "hidden" : ""
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    if (!open) return
+    const trigger = triggerRef.current
+    const focusable = () =>
+      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("button, a[href]") ?? []).filter((el) => !el.hasAttribute("disabled"))
+    // wait a frame so the overlay is mounted, then focus its first control
+    const raf = requestAnimationFrame(() => focusable()[0]?.focus())
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false)
+      if (e.key !== "Tab") return
+      const items = focusable()
+      if (!items.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
     window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("keydown", onKey)
+      trigger?.focus()
+    }
   }, [open])
 
   const go = (id: string) => {
@@ -76,7 +102,7 @@ export default function Header() {
           >
             {language === "es" ? "EN" : "ES"}
           </button>
-          <button onClick={() => setOpen(true)} className={pill} aria-expanded={open}>
+          <button ref={triggerRef} onClick={() => setOpen(true)} className={pill} aria-expanded={open} aria-haspopup="dialog">
             {t.nav?.menu}
           </button>
           <Magnetic strength={0.25}>
@@ -90,8 +116,10 @@ export default function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
+            aria-label={t.nav?.menu}
             initial={{ clipPath: "circle(0% at 100% 0%)" }}
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}

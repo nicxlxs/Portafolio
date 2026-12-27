@@ -90,11 +90,11 @@ export default function Contact() {
           >
             <label className="block">
               <span className="sr-only">{t.contact?.name}</span>
-              <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t.contact?.namePlaceholder} className={field} />
+              <input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t.contact?.namePlaceholder} className={field} />
             </label>
             <label className="block">
               <span className="sr-only">{t.contact?.email}</span>
-              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t.contact?.emailPlaceholder} className={field} />
+              <input required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t.contact?.emailPlaceholder} className={field} />
             </label>
             <label className="block">
               <span className="sr-only">{t.contact?.message}</span>

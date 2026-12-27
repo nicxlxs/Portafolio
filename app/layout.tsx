@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { LanguageProvider } from "@/contexts/LanguageContext"
+import MotionProvider from "@/components/motion-provider"
 import SmoothScroll from "@/components/smooth-scroll"
 import CursorGlow from "@/components/cursor-glow"
 import CursorRing from "@/components/cursor-ring"
@@ -47,18 +48,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={`dark ${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="grain bg-[#050505] text-neutral-100">
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[120] -translate-y-24 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-transform focus:translate-y-0"
+        >
+          Saltar al contenido
+        </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <LanguageProvider>
+          <MotionProvider>
           <SmoothScroll>
           <IntroProvider>
             <ScrollProgress />
             <CursorGlow />
             <CursorRing />
             <Header />
-            <main className="relative z-10">{children}</main>
+            <main id="main" tabIndex={-1} className="relative z-10 outline-none">{children}</main>
             <Footer />
           </IntroProvider>
           </SmoothScroll>
+          </MotionProvider>
         </LanguageProvider>
       </body>
     </html>
