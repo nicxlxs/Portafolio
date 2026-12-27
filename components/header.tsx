@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useLanguage, useTranslations } from "@/contexts/LanguageContext"
 import { scrollToId } from "@/components/smooth-scroll"
 import Magnetic from "@/components/magnetic"
+import { OPEN_PALETTE_EVENT } from "@/components/command-palette"
 
 const LINKS = [
   { id: "about", key: "about" },
@@ -29,6 +30,8 @@ export default function Header() {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [isMac, setIsMac] = useState(false)
+  useEffect(() => setIsMac(/Mac|iPhone|iPad/.test(navigator.platform)), [])
   const dialogRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const { scrollY } = useScroll()
@@ -95,6 +98,15 @@ export default function Header() {
         </Link>
 
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+            aria-label={t.palette?.open}
+            aria-keyshortcuts="Control+K Meta+K"
+            className={`${pill} mono hidden items-center gap-2 md:flex`}
+          >
+            <span className="text-neutral-400">{t.palette?.search}</span>
+            <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-neutral-400">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+          </button>
           <button
             onClick={() => setLanguage(language === "es" ? "en" : "es")}
             aria-label={`${language === "es" ? "EN" : "ES"} — ${t.header?.language}`}

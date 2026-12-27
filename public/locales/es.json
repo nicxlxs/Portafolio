@@ -161,5 +161,17 @@
     "title": "Ahora mismo",
     "push": "commit",
     "pr": "pull request"
+  },
+  "palette": {
+    "placeholder": "Escribe un comando o busca…",
+    "empty": "Sin resultados.",
+    "sections": "Secciones",
+    "projects": "Proyectos",
+    "actions": "Acciones",
+    "language": "Cambiar idioma",
+    "copyEmail": "Copiar correo",
+    "copied": "¡Correo copiado!",
+    "open": "Abrir paleta de comandos",
+    "search": "Buscar"
   }
 }
