@@ -75,8 +75,7 @@ export const projectsData: Project[] = [
     image: "/projects/geoentry.png",
     tags: ["React", "NestJS", "React Native", "Flask", "Supabase"],
     link: "https://geoentry-frontend-flax.vercel.app/login",
-    github: "https://github.com/Geoentry-Enterprise",
-    featured: true
+    github: "https://github.com/Geoentry-Enterprise"
   },
   {
     id: 4,
