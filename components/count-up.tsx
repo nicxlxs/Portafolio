@@ -6,7 +6,7 @@ import { animate, useInView, useMotionValue, useTransform, motion } from "framer
 /** Counts from 0 to `to` the first time it scrolls into view. */
 export default function CountUp({ to, className }: { to: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: "-10%" })
+  const inView = useInView(ref, { once: true })
   const value = useMotionValue(0)
   const text = useTransform(value, (v) => String(Math.round(v)).padStart(2, "0"))
 
