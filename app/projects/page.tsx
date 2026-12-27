@@ -132,6 +132,7 @@ export default function ProjectsPage() {
                         alt={project.title}
                         width={400}
                         height={200}
+                        priority={index === 0}
                         className="h-full w-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.07]"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-transparent" />
@@ -144,7 +145,7 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="p-6">
-                      <h3 className="display mb-3 text-3xl text-neutral-100"><Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-10 after:content-['']">{project.title}</Link></h3>
+                      <h2 className="display mb-3 text-3xl text-neutral-100"><Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-10 after:content-['']">{project.title}</Link></h2>
                       <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-neutral-500">{project.description[language]}</p>
 
                       <div className="mb-5 flex flex-wrap gap-1.5">

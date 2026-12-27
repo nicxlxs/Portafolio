@@ -71,7 +71,7 @@ export default function CaseStudy({ project, next }: { project: Project; next: P
           transition={{ duration: 1.1, ease, delay: 0.9 }}
           className="mx-auto mt-14 max-w-5xl"
         >
-          <ProjectMockup project={project} color={color} />
+          <ProjectMockup project={project} color={color} priority />
         </motion.div>
 
         <div className="mx-auto mt-24 grid max-w-5xl gap-14 md:grid-cols-[1fr_2fr]">

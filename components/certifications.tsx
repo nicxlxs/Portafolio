@@ -460,7 +460,7 @@ export default function Certifications() {
                 {String(selectedCert + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </p>
               <h3 className="serif-i text-3xl leading-tight md:text-4xl grad-text">{cert.title}</h3>
-              <dl className="mono mt-6 space-y-2 text-xs uppercase tracking-wider text-neutral-500">
+              <div className="mono mt-6 space-y-2 text-xs uppercase tracking-wider text-neutral-500">
                 {cert.institution && <div>{cert.institution}</div>}
                 <div>{formatDate(cert.date)}</div>
                 {(cert.credential || cert.code) && (
@@ -468,7 +468,7 @@ export default function Certifications() {
                     {t.certifications?.credential}: {cert.credential ?? cert.code}
                   </div>
                 )}
-              </dl>
+              </div>
             </motion.div>
             </AnimatePresence>
             {cert.verifyUrl && (

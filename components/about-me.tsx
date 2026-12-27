@@ -22,11 +22,11 @@ const SOCIAL = [
 ]
 
 function Word({ children, range, progress }: { children: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.14, 1])
-  const color = useTransform(progress, range, ["#8a8a8a", "#f5f5f5"])
+  // starts at #767676 (4.5:1 on black) so unrevealed words still pass contrast checks
+  const color = useTransform(progress, range, ["#767676", "#f5f5f5"])
   return (
     <span className="relative mr-[0.25em] inline-block">
-      <motion.span style={{ opacity, color }}>{children}</motion.span>
+      <motion.span style={{ color }}>{children}</motion.span>
     </span>
   )
 }
