@@ -34,9 +34,13 @@ function Scene({
   // While the next scene slides over this one, this scene recedes.
   const start = index / (total - 1)
   const end = (index + 1) / (total - 1)
-  const scale = useTransform(progress, [start, end], [1, last ? 1 : 0.88])
-  const dim = useTransform(progress, [start, end], [0, last ? 0 : 0.75])
-  const imgY = useTransform(progress, [start - 1 / (total - 1), start], [60, 0])
+  // The last scene never recedes, so it gets a flat [0, 1] range: every input range stays within [0, 1].
+  const scale = useTransform(progress, last ? [0, 1] : [start, end], last ? [1, 1] : [1, 0.88])
+  const dim = useTransform(progress, last ? [0, 1] : [start, end], last ? [0, 0] : [0, 0.75])
+  // Scroll ranges must stay within [0, 1] (newer framer-motion hands them to the browser's animation API,
+  // which throws on negative offsets). The first scene has nothing before it, so its offset is a no-op.
+  const first = index === 0
+  const imgY = useTransform(progress, first ? [0, 1] : [start - 1 / (total - 1), start], first ? [0, 0] : [60, 0])
 
   return (
     <div className="sticky top-0 h-[100svh] w-full">
