@@ -1,3 +1,4 @@
+import animate from "tailwindcss-animate"
 import type { Config } from "tailwindcss"
 
 const config: Config = {
@@ -11,6 +12,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        neutral: { 500: "#8f8f8f", 600: "#808080" },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -91,7 +93,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 }
 export default config
 

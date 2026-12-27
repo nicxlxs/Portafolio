@@ -6,11 +6,13 @@ export default function Footer() {
   const t = useTranslations()
 
   return (
-    <footer className="py-8 bg-gray-100 dark:bg-[#121212]">
-      <div className="container mx-auto px-4 text-center text-gray-600 dark:text-white/50">
-        <p>&copy; {new Date().getFullYear()} {t.footer?.copyright}</p>
+    <footer className="relative z-10 border-t border-white/10 px-5 py-6 md:px-10">
+      <div className="mono flex flex-col justify-between gap-2 text-xs uppercase tracking-widest text-neutral-600 md:flex-row">
+        <p>
+          &copy; {new Date().getFullYear()} Nicolás Vera — {t.footer?.copyright}
+        </p>
+        <p>Next.js · Framer Motion</p>
       </div>
     </footer>
   )
 }
-

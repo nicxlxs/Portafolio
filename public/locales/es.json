@@ -13,7 +13,29 @@
     "description": "Soy un estudiante apasionado de ingeniería de software con un fuerte interés en el desarrollo web y la creación de soluciones innovadoras. Me encanta aprender nuevas tecnologías y aplicarlas en proyectos desafiantes.",
     "downloadCV": "Descargar CV",
     "profileAlt": "Foto de perfil",
-    "cvFileName": "Nicolas_Vera_CV"
+    "cvFileName": "Nicolas_Vera_CV",
+    "stats": {
+      "projects": "Proyectos",
+      "certs": "Certificaciones",
+      "tech": "Tecnologías"
+    },
+    "viewCV": "Ver CV",
+    "openNewTab": "Abrir en pestaña nueva",
+    "loadingCV": "Cargando CV…",
+    "educationTitle": "Formación",
+    "school": "Universidad Peruana de Ciencias Aplicadas (UPC)",
+    "degree": "B.Sc. Ingeniería de Software · Concentración en Desarrollo de Software",
+    "graduation": "Graduación prevista: diciembre 2026",
+    "location": "Lima, Perú",
+    "languagesTitle": "Idiomas",
+    "languages": "Español (nativo) · Inglés (intermedio–avanzado)",
+    "interestsTitle": "Intereses",
+    "interests": [
+      "Desarrollo web",
+      "IA aplicada",
+      "Arquitectura de software",
+      "Optimización de rendimiento"
+    ]
   },
   "certifications": {
     "title": "Certificaciones",
@@ -90,7 +112,20 @@
     "all": "Todos",
     "none": "No se encontraron proyectos",
     "previous": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente proyecto",
+    "caseStudy": "Ver caso de estudio",
+    "visit": "Visitar sitio",
+    "overview": "Resumen",
+    "highlights": "Lo más destacado",
+    "components": "Componentes y repositorios",
+    "stack": "Stack",
+    "context": "Contexto",
+    "back": "Todos los proyectos",
+    "academic": "Proyecto académico (UPC)",
+    "noDetails": "Más detalles próximamente.",
+    "role": "Mi rol",
+    "period": "Periodo",
+    "contributions": "Mi aporte"
   },
   "contact": {
     "title": "Contacto",
@@ -103,7 +138,11 @@
     "namePlaceholder": "Tu nombre",
     "emailPlaceholder": "tu@correo.com",
     "messagePlaceholder": "Escribe tu mensaje...",
-    "subject": "Contacto desde tu portafolio"
+    "subject": "Contacto desde tu portafolio",
+    "sending": "Enviando…",
+    "sent": "¡Mensaje enviado! Te responderé pronto.",
+    "error": "No se pudo enviar. Inténtalo de nuevo o escríbeme por correo.",
+    "rateLimited": "Demasiados intentos. Prueba de nuevo en unos minutos."
   },
   "footer": {
     "copyright": "Mi Portafolio. Todos los derechos reservados."
@@ -115,5 +154,41 @@
     "lightMode": "Modo Claro",
     "darkMode": "Modo Oscuro",
     "about": "Sobre mí"
+  },
+  "hero": {
+    "kicker": "Estudiante de Ingeniería de Software",
+    "pre": "Construyo",
+    "em": "experiencias",
+    "post": "web que se sienten bien.",
+    "scroll": "Desplázate",
+    "role": "Desarrollador Full Stack",
+    "year": "Portafolio 2026"
+  },
+  "nav": {
+    "menu": "Menú",
+    "close": "Cerrar",
+    "about": "Sobre mí",
+    "work": "Proyectos",
+    "skills": "Habilidades",
+    "certs": "Certificaciones",
+    "contact": "Contacto",
+    "social": "Redes"
+  },
+  "now": {
+    "title": "Ahora mismo",
+    "push": "commit",
+    "pr": "pull request"
+  },
+  "palette": {
+    "placeholder": "Escribe un comando o busca…",
+    "empty": "Sin resultados.",
+    "sections": "Secciones",
+    "projects": "Proyectos",
+    "actions": "Acciones",
+    "language": "Cambiar idioma",
+    "copyEmail": "Copiar correo",
+    "copied": "¡Correo copiado!",
+    "open": "Abrir paleta de comandos",
+    "search": "Buscar"
   }
 }

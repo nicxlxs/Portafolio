@@ -1,3 +1,4 @@
+import { HeroGate } from "@/components/intro"
 import AboutMe from "@/components/about-me"
 import Certifications from "@/components/certifications"
 import Skills from "@/components/skills"
@@ -6,13 +7,13 @@ import Contact from "@/components/contact"
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4">
+    <>
+      <HeroGate />
       <AboutMe />
-      <Certifications />
-      <Skills />
       <Projects />
+      <Skills />
+      <Certifications />
       <Contact />
-    </div>
+    </>
   )
 }
-

@@ -13,7 +13,29 @@
     "description": "I am a passionate software engineering student with a strong interest in web development and creating innovative solutions. I love learning new technologies and applying them to challenging projects.",
     "downloadCV": "Download CV",
     "profileAlt": "Profile photo",
-    "cvFileName": "Nicolas_Vera_CV"
+    "cvFileName": "Nicolas_Vera_CV",
+    "stats": {
+      "projects": "Projects",
+      "certs": "Certifications",
+      "tech": "Technologies"
+    },
+    "viewCV": "View CV",
+    "openNewTab": "Open in new tab",
+    "loadingCV": "Loading CV…",
+    "educationTitle": "Education",
+    "school": "Universidad Peruana de Ciencias Aplicadas (UPC)",
+    "degree": "B.Sc. Software Engineering · Software Development concentration",
+    "graduation": "Expected graduation: December 2026",
+    "location": "Lima, Peru",
+    "languagesTitle": "Languages",
+    "languages": "Spanish (native) · English (upper-intermediate)",
+    "interestsTitle": "Interests",
+    "interests": [
+      "Web development",
+      "Applied AI",
+      "Software architecture",
+      "Performance optimization"
+    ]
   },
   "certifications": {
     "title": "Certifications",
@@ -90,7 +112,20 @@
     "all": "All",
     "none": "No projects found",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next project",
+    "caseStudy": "View case study",
+    "visit": "Visit site",
+    "overview": "Overview",
+    "highlights": "Highlights",
+    "components": "Components & repositories",
+    "stack": "Stack",
+    "context": "Context",
+    "back": "All projects",
+    "academic": "Academic project (UPC)",
+    "noDetails": "More details coming soon.",
+    "role": "My role",
+    "period": "Period",
+    "contributions": "What I built"
   },
   "contact": {
     "title": "Contact",
@@ -103,7 +138,11 @@
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@email.com",
     "messagePlaceholder": "Write your message...",
-    "subject": "Contact from your portfolio"
+    "subject": "Contact from your portfolio",
+    "sending": "Sending…",
+    "sent": "Message sent! I'll get back to you soon.",
+    "error": "Could not send. Try again or email me directly.",
+    "rateLimited": "Too many attempts. Please try again in a few minutes."
   },
   "footer": {
     "copyright": "My Portfolio. All rights reserved."
@@ -115,5 +154,41 @@
     "lightMode": "Light Mode",
     "darkMode": "Dark Mode",
     "about": "About"
+  },
+  "hero": {
+    "kicker": "Software Engineering Student",
+    "pre": "I build web",
+    "em": "experiences",
+    "post": "that feel right.",
+    "scroll": "Scroll",
+    "role": "Full Stack Developer",
+    "year": "Portfolio 2026"
+  },
+  "nav": {
+    "menu": "Menu",
+    "close": "Close",
+    "about": "About",
+    "work": "Work",
+    "skills": "Skills",
+    "certs": "Certifications",
+    "contact": "Contact",
+    "social": "Social"
+  },
+  "now": {
+    "title": "Right now",
+    "push": "commit",
+    "pr": "pull request"
+  },
+  "palette": {
+    "placeholder": "Type a command or search…",
+    "empty": "No results.",
+    "sections": "Sections",
+    "projects": "Projects",
+    "actions": "Actions",
+    "language": "Switch language",
+    "copyEmail": "Copy email",
+    "copied": "Email copied!",
+    "open": "Open command palette",
+    "search": "Search"
   }
 }
