@@ -11,12 +11,10 @@ const ease = [0.22, 1, 0.36, 1] as const
 /** Splits a string into letters that rise from behind a mask, one after another. */
 function RiseText({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
-    <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-      <span className="sr-only">{text}</span>
+    <span aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
       {Array.from(text).map((c, i) => (
         <motion.span
           key={i}
-          aria-hidden
           initial={{ y: "110%" }}
           animate={{ y: "0%" }}
           transition={{ duration: 1.1, ease, delay: delay + i * 0.045 }}
@@ -112,7 +110,10 @@ export default function Hero() {
 
       {/* Headline */}
       <motion.div style={{ y: nameY }} className="relative z-10">
-        <h1 className="display text-balance text-[clamp(2.4rem,7.4vw,7rem)] text-neutral-100">
+        <h1
+          aria-label={`${t.hero?.pre ?? ""} ${t.hero?.em ?? ""} ${t.hero?.post ?? ""}`}
+          className="display text-balance text-[clamp(2.4rem,7.4vw,7rem)] text-neutral-100"
+        >
           <span className="block">
             <RiseText text={t.hero?.pre ?? ""} delay={0.2} />
           </span>
