@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { useTranslations } from "@/contexts/LanguageContext"
 
 const EMAIL = "nicolas.vera.nunez.2004@gmail.com"
@@ -11,12 +11,39 @@ const field =
 
 export default function Contact() {
   const t = useTranslations()
-  const [form, setForm] = useState({ name: "", email: "", message: "" })
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" })
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "rate">("idle")
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+  const mailto = () => {
     const body = `${form.message}\n\n${form.name} <${form.email}>`
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(t.contact?.subject ?? "")}&body=${encodeURIComponent(body)}`
+  }
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (status === "sending") return
+    setStatus("sending")
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      })
+      if (res.ok) {
+        setStatus("sent")
+        setForm({ name: "", email: "", message: "", website: "" })
+      } else if (res.status === 503) {
+        // Email service not configured on this deployment: fall back to the user's mail client.
+        setStatus("idle")
+        mailto()
+      } else if (res.status === 429) {
+        setStatus("rate")
+      } else {
+        setStatus("error")
+      }
+    } catch {
+      setStatus("error")
+    }
   }
 
   return (
@@ -59,7 +86,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.1 }}
-            className="space-y-6"
+            className="relative space-y-6"
           >
             <label className="block">
               <span className="sr-only">{t.contact?.name}</span>
@@ -73,13 +100,42 @@ export default function Contact() {
               <span className="sr-only">{t.contact?.message}</span>
               <textarea required rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t.contact?.messagePlaceholder} className={`${field} resize-none`} />
             </label>
-            <button
-              type="submit"
-              className="grad-bg group mt-4 inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm font-semibold transition-transform hover:scale-[1.03]"
-            >
-              {t.contact?.send}
-              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-            </button>
+            {/* Honeypot: hidden from people, bots tend to fill it */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+              className="absolute left-[-9999px] h-0 w-0 opacity-0"
+            />
+            <div className="flex flex-wrap items-center gap-5">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="grad-bg group mt-4 inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm font-semibold transition-transform hover:scale-[1.03] disabled:opacity-60"
+              >
+                {status === "sending" ? t.contact?.sending : t.contact?.send}
+                <span className={status === "sending" ? "animate-pulse" : "transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"}>↗</span>
+              </button>
+              <AnimatePresence mode="wait">
+                {(status === "sent" || status === "error" || status === "rate") && (
+                  <motion.p
+                    key={status}
+                    role="status"
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className={`mt-4 text-sm ${status === "sent" ? "text-[var(--accent-2)]" : "text-red-400"}`}
+                  >
+                    {status === "sent" ? t.contact?.sent : status === "rate" ? t.contact?.rateLimited : t.contact?.error}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.form>
 
           <motion.div
