@@ -47,7 +47,7 @@ export default function Header() {
   }
 
   const pill =
-    "rounded-full border border-white/15 bg-black/60 px-5 py-2.5 text-sm text-neutral-200 backdrop-blur-md transition-colors hover:bg-white hover:text-black"
+    "rounded-full border border-white/15 bg-black/80 px-5 py-2.5 text-sm text-neutral-200 backdrop-blur-md transition-colors hover:bg-white hover:text-black"
 
   return (
     <>

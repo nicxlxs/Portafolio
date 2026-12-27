@@ -104,15 +104,10 @@ export default function Skills() {
                       transition={{ type: "spring", stiffness: 400, damping: 18 }}
                       className="group inline-flex cursor-default items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.02] py-2 pl-2.5 pr-5 text-sm text-neutral-300 transition-colors hover:bg-white hover:text-black"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={s.icon}
-                        alt=""
-                        width={22}
-                        height={22}
-                        loading="lazy"
-                        className="h-[22px] w-[22px] object-contain brightness-0 invert transition-[filter] group-hover:invert-0"
-                      />
+                      <span className="flex h-[26px] w-[26px] items-center justify-center rounded-md bg-neutral-200 p-[3px] transition-colors group-hover:bg-neutral-300">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.icon} alt="" width={20} height={20} loading="lazy" className="h-full w-full object-contain grayscale" />
+                      </span>
                       {s.name}
                     </motion.span>
                   </li>

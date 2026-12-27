@@ -15,6 +15,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 export const metadata: Metadata = {
   title: "Nicolás Vera — Software Engineer",
   description: "Portafolio de Nicolás Vera: proyectos, habilidades y certificaciones de ingeniería de software.",
+  icons: { icon: "/icon.svg" },
 }
 
 export const viewport: Viewport = {

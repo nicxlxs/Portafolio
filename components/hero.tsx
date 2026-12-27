@@ -56,8 +56,8 @@ export default function Hero() {
       {/* Photo */}
       <motion.div
         onPointerMove={onMove}
-        style={{ y: imgY, scale: imgScale, opacity: fade }}
-        className="absolute left-1/2 top-[8%] h-[78%] w-[min(86vw,460px)] -translate-x-1/2 md:top-[6%] md:h-[84%]"
+        style={{ x: "-50%", y: imgY, scale: imgScale, opacity: fade }}
+        className="absolute left-1/2 top-[8%] h-[78%] w-[min(86vw,460px)] md:top-[6%] md:h-[84%]"
       >
         <motion.div
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
