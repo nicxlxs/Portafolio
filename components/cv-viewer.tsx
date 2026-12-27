@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "framer-motion"
 import { Download, Eye } from "lucide-react"
 import { useTranslations } from "@/contexts/LanguageContext"
@@ -16,6 +17,8 @@ export default function CvViewer() {
   const t = useTranslations()
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -59,6 +62,8 @@ export default function CvViewer() {
         {t.aboutMe?.downloadCV}
       </a>
 
+      {/* Portal: the section is inside a stacking context, so a fixed overlay there would sit below the header */}
+      {mounted && createPortal(
       <AnimatePresence>
         {open && (
           <motion.div
@@ -104,7 +109,9 @@ export default function CvViewer() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+        document.body,
+      )}
     </>
   )
 }
