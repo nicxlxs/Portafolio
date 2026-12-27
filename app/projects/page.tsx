@@ -101,9 +101,11 @@ export default function ProjectsPage() {
                 </button>
               )
             })}
+            {allTags.length > VISIBLE_TAGS && (
             <button onClick={() => setShowAllTags((v) => !v)} className="mono rounded-full px-4 py-2 text-xs uppercase tracking-widest text-neutral-500 transition-colors hover:text-[var(--accent-2)]">
               {showAllTags ? "−" : `+${allTags.length - VISIBLE_TAGS}`}
             </button>
+            )}
           </div>
         </motion.div>
 
