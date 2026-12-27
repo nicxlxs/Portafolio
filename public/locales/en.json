@@ -18,7 +18,10 @@
       "projects": "Projects",
       "certs": "Certifications",
       "tech": "Technologies"
-    }
+    },
+    "viewCV": "View CV",
+    "openNewTab": "Open in new tab",
+    "loadingCV": "Loading CV…"
   },
   "certifications": {
     "title": "Certifications",

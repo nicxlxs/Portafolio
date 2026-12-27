@@ -2,12 +2,12 @@
 
 import { useRef } from "react"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
-import { Download } from "lucide-react"
 import { useTranslations } from "@/contexts/LanguageContext"
 import { projectsData } from "@/lib/projects-data"
 import { certificationsData } from "@/components/certifications"
 import { skillCategories } from "@/components/skills"
 import CountUp from "@/components/count-up"
+import CvViewer from "@/components/cv-viewer"
 
 const STATS = [
   { key: "projects", value: projectsData.length },
@@ -80,15 +80,7 @@ export default function AboutMe() {
             transition={{ duration: 0.9, delay: 0.1 }}
             className="mt-14 flex flex-wrap items-center gap-3"
           >
-            <a
-              href="https://drive.google.com/file/d/1WA1UTFFi9V20dx9rWXzn8hmZeuvtGO8G/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grad-bg group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
-            >
-              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-              {t.aboutMe?.downloadCV}
-            </a>
+            <CvViewer />
             {SOCIAL.map((s) => (
               <a
                 key={s.label}
