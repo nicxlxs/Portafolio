@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
 import { Search } from "lucide-react"
 import { useLanguage, useTranslations } from "@/contexts/LanguageContext"
 import { projectsData } from "@/lib/projects-data"
@@ -143,7 +144,7 @@ export default function ProjectsPage() {
                     </div>
 
                     <div className="p-6">
-                      <h3 className="display mb-3 text-3xl text-neutral-100">{project.title}</h3>
+                      <h3 className="display mb-3 text-3xl text-neutral-100"><Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:z-10 after:content-['']">{project.title}</Link></h3>
                       <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-neutral-500">{project.description[language]}</p>
 
                       <div className="mb-5 flex flex-wrap gap-1.5">
@@ -154,7 +155,7 @@ export default function ProjectsPage() {
                               setSelectedTag(tag)
                               setCurrentPage(1)
                             }}
-                            className="mono rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-wider text-neutral-400 transition-colors hover:border-[var(--accent)] hover:text-white"
+                            className="mono relative z-20 rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-wider text-neutral-400 transition-colors hover:border-[var(--accent)] hover:text-white"
                           >
                             {tag}
                           </button>
@@ -166,16 +167,16 @@ export default function ProjectsPage() {
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/l inline-flex items-center gap-2 text-neutral-200 transition-colors hover:text-[var(--accent-2)]"
+                          className="group/l relative z-20 inline-flex items-center gap-2 text-neutral-200 transition-colors hover:text-[var(--accent-2)]"
                         >
-                          {t.projects?.viewMore}
+                          {t.projects?.visit}
                           <span className="transition-transform duration-300 group-hover/l:-translate-y-0.5 group-hover/l:translate-x-1">↗</span>
                         </a>
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mono text-xs uppercase tracking-widest text-neutral-500 transition-colors hover:text-white"
+                          className="mono relative z-20 text-xs uppercase tracking-widest text-neutral-500 transition-colors hover:text-white"
                         >
                           GitHub
                         </a>

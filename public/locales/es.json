@@ -95,7 +95,17 @@
     "all": "Todos",
     "none": "No se encontraron proyectos",
     "previous": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente proyecto",
+    "caseStudy": "Ver caso de estudio",
+    "visit": "Visitar sitio",
+    "overview": "Resumen",
+    "highlights": "Lo más destacado",
+    "components": "Componentes y repositorios",
+    "stack": "Stack",
+    "context": "Contexto",
+    "back": "Todos los proyectos",
+    "academic": "Proyecto académico (UPC)",
+    "noDetails": "Más detalles próximamente."
   },
   "contact": {
     "title": "Contacto",
