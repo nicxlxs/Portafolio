@@ -1,35 +1,38 @@
 import type React from "react"
+import type { Metadata, Viewport } from "next"
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/contexts/LanguageContext"
-import Background from "@/components/background"
+import SmoothScroll from "@/components/smooth-scroll"
+import CursorGlow from "@/components/cursor-glow"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 
-export const metadata = {
-  title: "Mi Portafolio",
-  description: "Portafolio de proyectos de ingeniería de software",
-  generator: "v0.dev",
+const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" })
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
+
+export const metadata: Metadata = {
+  title: "Nicolás Vera — Software Engineer",
+  description: "Portafolio de Nicolás Vera: proyectos, habilidades y certificaciones de ingeniería de software.",
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: "#050505",
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <body className="bg-white dark:bg-[#121212] text-gray-900 dark:text-white transition-colors duration-300">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <LanguageProvider>
-            <Background />
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-grow">{children}</main>
-              <Footer />
-            </div>
-          </LanguageProvider>
-        </ThemeProvider>
+    <html lang="es" className={`dark ${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
+      <body className="grain bg-[#050505] text-neutral-100">
+        <LanguageProvider>
+          <SmoothScroll>
+            <CursorGlow />
+            <Header />
+            <main className="relative z-10">{children}</main>
+            <Footer />
+          </SmoothScroll>
+        </LanguageProvider>
       </body>
     </html>
   )

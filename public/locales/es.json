@@ -115,5 +115,24 @@
     "lightMode": "Modo Claro",
     "darkMode": "Modo Oscuro",
     "about": "Sobre mí"
+  },
+  "hero": {
+    "kicker": "Estudiante de Ingeniería de Software",
+    "pre": "Construyo",
+    "em": "experiencias",
+    "post": "web que se sienten bien.",
+    "scroll": "Desplázate",
+    "role": "Desarrollador Full Stack",
+    "year": "Portafolio 2026"
+  },
+  "nav": {
+    "menu": "Menú",
+    "close": "Cerrar",
+    "about": "Sobre mí",
+    "work": "Proyectos",
+    "skills": "Habilidades",
+    "certs": "Certificaciones",
+    "contact": "Contacto",
+    "social": "Redes"
   }
 }

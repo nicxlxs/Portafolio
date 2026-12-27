@@ -1,107 +1,130 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { HomeIcon, Sun, Moon } from "lucide-react"
-import Link from "next/link"
-import { useTheme } from "next-themes"
-import { useLanguage, useTranslations } from "@/contexts/LanguageContext"
-import { usePathname, useRouter } from "next/navigation"
-import MobileNav from "./mobile-nav"
 import { useEffect, useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
+import { useLanguage, useTranslations } from "@/contexts/LanguageContext"
+import { scrollToId } from "@/components/smooth-scroll"
+
+const LINKS = [
+  { id: "about", key: "about" },
+  { id: "projects", key: "work" },
+  { id: "skills", key: "skills" },
+  { id: "certifications", key: "certs" },
+  { id: "contact", key: "contact" },
+] as const
+
+const SOCIAL = [
+  { label: "GitHub", href: "https://github.com/nicxlxs" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nicolas-vera-nu%C3%B1ez" },
+  { label: "Instagram", href: "https://www.instagram.com/_nixl.vx/" },
+]
 
 export default function Header() {
-  const { resolvedTheme, setTheme } = useTheme()
-  const { language, setLanguage } = useLanguage()
   const t = useTranslations()
-  const [mounted, setMounted] = useState(false)
+  const { language, setLanguage } = useLanguage()
   const pathname = usePathname()
   const router = useRouter()
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    window.__lenis?.[open ? "stop" : "start"]()
+    document.body.style.overflow = open ? "hidden" : ""
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
 
-  const goToSection = (sectionId: string) => {
+  const go = (id: string) => {
+    setOpen(false)
     if (pathname !== "/") {
-      router.push(`/#${sectionId}`)
+      router.push(`/#${id}`)
       return
     }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" })
+    // let the overlay close and Lenis restart before scrolling
+    setTimeout(() => scrollToId(id), 350)
   }
 
+  const pill =
+    "rounded-full border border-white/15 bg-black/60 px-5 py-2.5 text-sm text-neutral-200 backdrop-blur-md transition-colors hover:bg-white hover:text-black"
+
   return (
-    <motion.header
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className="fixed w-full top-0 z-50 flex justify-center py-6 px-4"
-    >
-      <nav className="flex items-center justify-between w-full max-w-6xl md:justify-center gap-4 md:gap-8 px-4 md:px-8 py-2 rounded-full bg-gray-100/90 dark:bg-white/5 backdrop-blur-sm border border-gray-200 dark:border-white/10">
-        <button
-          onClick={() => goToSection("about")}
-          aria-label={t.header?.home}
-          className="text-gray-800 hover:text-black dark:text-white/70 dark:hover:text-white transition-colors"
-        >
-          <HomeIcon className="w-5 h-5" />
-        </button>
+    <>
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-5 md:px-10"
+      >
+        <Link href="/" className="mono text-sm uppercase tracking-widest text-neutral-200 mix-blend-difference">
+          N.V
+        </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          <button
-            onClick={() => goToSection("certifications")}
-            className="text-gray-600 hover:text-gray-900 dark:text-white/70 dark:hover:text-white transition-colors"
-          >
-            {t.header?.certifications}
-          </button>
-          <button
-            onClick={() => goToSection("skills")}
-            className="text-gray-600 hover:text-gray-900 dark:text-white/70 dark:hover:text-white transition-colors"
-          >
-            {t.header?.skills}
-          </button>
-          {pathname.startsWith("/projects") ? (
-            <button
-              disabled
-              className="text-gray-600 dark:text-white/70 opacity-60 cursor-default"
-            >
-              {t.header?.projects}
-            </button>
-          ) : (
-            <button
-              onClick={() => goToSection("projects")}
-              className="text-gray-600 hover:text-gray-900 dark:text-white/70 dark:hover:text-white transition-colors"
-            >
-              {t.header?.projects}
-            </button>
-          )}
-          <button
-            onClick={() => goToSection("contact")}
-            className="text-gray-600 hover:text-gray-900 dark:text-white/70 dark:hover:text-white transition-colors"
-          >
-            {t.header?.contact}
-          </button>
-        </div>
-
-        <div className="hidden md:flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => setLanguage(language === "es" ? "en" : "es")}
             aria-label={t.header?.language}
-            className="px-3 py-1 rounded-lg bg-gray-200 text-gray-900 hover:bg-gray-300 dark:bg-white/10 dark:text-white/90 text-sm font-medium dark:hover:bg-white/20 transition-colors uppercase"
+            className={`${pill} mono uppercase`}
           >
-            {language}
+            {language === "es" ? "EN" : "ES"}
           </button>
-          {mounted && (
-            <button
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-full bg-gray-200 text-gray-900 hover:bg-gray-300 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 transition-colors"
-              aria-label={t.header?.changeTheme}
-            >
-              {resolvedTheme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
-          )}
+          <button onClick={() => setOpen(true)} className={pill} aria-expanded={open}>
+            {t.nav?.menu}
+          </button>
+          <button onClick={() => go("contact")} className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-transform hover:scale-[1.04]">
+            {t.nav?.contact}
+          </button>
         </div>
+      </motion.header>
 
-        <MobileNav />
-      </nav>
-    </motion.header>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            initial={{ clipPath: "circle(0% at 100% 0%)" }}
+            animate={{ clipPath: "circle(150% at 100% 0%)" }}
+            exit={{ clipPath: "circle(0% at 100% 0%)" }}
+            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#0a0a0a] px-5 py-5 md:px-10"
+          >
+            <div className="flex items-center justify-between">
+              <span className="mono text-sm uppercase tracking-widest text-neutral-500">N.V — Menu</span>
+              <button onClick={() => setOpen(false)} className={pill}>
+                {t.nav?.close}
+              </button>
+            </div>
+
+            <nav className="flex flex-col">
+              {LINKS.map((l, i) => (
+                <motion.button
+                  key={l.id}
+                  onClick={() => go(l.id)}
+                  initial={{ y: 60, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1, transition: { delay: 0.25 + i * 0.07, duration: 0.8, ease: [0.22, 1, 0.36, 1] } }}
+                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                  className="group flex items-baseline gap-4 border-b border-white/10 py-3 text-left md:py-4"
+                >
+                  <span className="mono w-8 text-xs text-neutral-600">0{i + 1}</span>
+                  <span className="display text-[clamp(2.6rem,9vw,7rem)] text-neutral-300 transition-all duration-500 group-hover:translate-x-4 group-hover:text-white">
+                    {t.nav?.[l.key]}
+                  </span>
+                </motion.button>
+              ))}
+            </nav>
+
+            <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-500">
+              <span className="mono uppercase tracking-widest">{t.nav?.social}</span>
+              {SOCIAL.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                  {s.label} ↗
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
-

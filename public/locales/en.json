@@ -115,5 +115,24 @@
     "lightMode": "Light Mode",
     "darkMode": "Dark Mode",
     "about": "About"
+  },
+  "hero": {
+    "kicker": "Software Engineering Student",
+    "pre": "I build web",
+    "em": "experiences",
+    "post": "that feel right.",
+    "scroll": "Scroll",
+    "role": "Full Stack Developer",
+    "year": "Portfolio 2026"
+  },
+  "nav": {
+    "menu": "Menu",
+    "close": "Close",
+    "about": "About",
+    "work": "Work",
+    "skills": "Skills",
+    "certs": "Certifications",
+    "contact": "Contact",
+    "social": "Social"
   }
 }
