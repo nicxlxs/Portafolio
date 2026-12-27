@@ -9,6 +9,7 @@ import CursorGlow from "@/components/cursor-glow"
 import CursorRing from "@/components/cursor-ring"
 import { IntroProvider } from "@/components/intro"
 import ScrollProgress from "@/components/scroll-progress"
+import CommandPalette from "@/components/command-palette"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SOCIALS } from "@/lib/site"
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CursorGlow />
             <CursorRing />
             <Header />
+            <CommandPalette />
             <main id="main" tabIndex={-1} className="relative z-10 outline-none">{children}</main>
             <Footer />
           </IntroProvider>
