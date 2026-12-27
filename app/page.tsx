@@ -1,4 +1,4 @@
-import Hero from "@/components/hero"
+import { HeroGate } from "@/components/intro"
 import AboutMe from "@/components/about-me"
 import Certifications from "@/components/certifications"
 import Skills from "@/components/skills"
@@ -8,7 +8,7 @@ import Contact from "@/components/contact"
 export default function Home() {
   return (
     <>
-      <Hero />
+      <HeroGate />
       <AboutMe />
       <Projects />
       <Skills />

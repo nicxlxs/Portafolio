@@ -58,12 +58,12 @@ export default function Hero() {
         <motion.div
           animate={{ x: [0, 60, -30, 0], y: [0, -40, 30, 0] }}
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute left-[8%] top-[18%] h-[46vmax] w-[46vmax] rounded-full bg-[#ff5a36]/25 blur-[110px]"
+          className="absolute left-[8%] top-[18%] h-[46vmax] w-[46vmax] rounded-full bg-[#2f6bff]/25 blur-[110px]"
         />
         <motion.div
           animate={{ x: [0, -70, 40, 0], y: [0, 50, -30, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[2%] top-[4%] h-[38vmax] w-[38vmax] rounded-full bg-[#c026d3]/20 blur-[120px]"
+          className="absolute right-[2%] top-[4%] h-[38vmax] w-[38vmax] rounded-full bg-[#7c3aed]/20 blur-[120px]"
         />
       </motion.div>
 

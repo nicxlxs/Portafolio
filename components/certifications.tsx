@@ -394,13 +394,16 @@ export default function Certifications() {
                 setSelectedCategory(key as keyof typeof certificationsData)
                 setSelectedCert(0)
               }}
-              className={`rounded-full border px-5 py-2.5 text-sm transition-colors ${
+              className={`relative rounded-full border px-5 py-2.5 text-sm transition-colors duration-300 ${
                 selectedCategory === key
-                  ? "grad-bg border-transparent font-semibold"
+                  ? "border-transparent font-semibold text-black"
                   : "border-white/15 text-neutral-400 hover:border-[var(--accent)] hover:text-white"
               }`}
             >
-              {t.certifications?.categories?.[key]?.title ?? key}
+              {selectedCategory === key && (
+                <motion.span layoutId="cert-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-full bg-[image:var(--grad)]" />
+              )}
+              <span className="relative">{t.certifications?.categories?.[key]?.title ?? key}</span>
             </button>
           ))}
         </div>
@@ -445,7 +448,14 @@ export default function Certifications() {
           </div>
 
           <div className="flex flex-col justify-between gap-8">
-            <div>
+            <AnimatePresence mode="wait">
+            <motion.div
+              key={`${selectedCategory}-${selectedCert}`}
+              initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
               <p className="mono mb-4 text-xs uppercase tracking-widest text-neutral-600">
                 {String(selectedCert + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </p>
@@ -459,7 +469,8 @@ export default function Certifications() {
                   </div>
                 )}
               </dl>
-            </div>
+            </motion.div>
+            </AnimatePresence>
             {cert.verifyUrl && (
               <a
                 href={cert.verifyUrl}

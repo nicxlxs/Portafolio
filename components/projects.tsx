@@ -93,7 +93,7 @@ function Scene({
 }) {
   const { language } = useLanguage()
   const t = useTranslations()
-  const color = project.color ?? "#ff5a36"
+  const color = project.color ?? "#2f6bff"
   const last = index === total - 1
 
   // While the next scene slides over this one, this scene recedes.

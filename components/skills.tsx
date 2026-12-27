@@ -97,8 +97,14 @@ export default function Skills() {
             >
               <h3 className="serif-i text-4xl text-neutral-300 md:text-5xl">{t.skills?.categories?.[cat] ?? cat}</h3>
               <ul className="flex flex-wrap gap-2.5">
-                {skills.map((s) => (
-                  <li key={s.name}>
+                {skills.map((s, si) => (
+                  <motion.li
+                    key={s.name}
+                    initial={{ opacity: 0, y: 18, scale: 0.9 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 + si * 0.045 }}
+                  >
                     <motion.span
                       whileHover={{ y: -4, rotate: ci % 2 ? 2 : -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -110,7 +116,7 @@ export default function Skills() {
                       </span>
                       {s.name}
                     </motion.span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </motion.div>

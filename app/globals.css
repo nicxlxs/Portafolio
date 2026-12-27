@@ -12,9 +12,9 @@
   --ink: #f2f2f2;
   --ink-2: #a3a3a3;
   --ink-3: #6b6b6b;
-  --accent: #ff5a36;
-  --accent-2: #ffb02e;
-  --accent-3: #c026d3;
+  --accent: #2f6bff;
+  --accent-2: #36d1ff;
+  --accent-3: #7c3aed;
   --grad: linear-gradient(100deg, var(--accent), var(--accent-2));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -96,6 +96,13 @@ body {
 .mono {
   font-family: var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.02em;
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Accent helpers */

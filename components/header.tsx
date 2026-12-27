@@ -1,11 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useLanguage, useTranslations } from "@/contexts/LanguageContext"
 import { scrollToId } from "@/components/smooth-scroll"
+import Magnetic from "@/components/magnetic"
 
 const LINKS = [
   { id: "about", key: "about" },
@@ -27,6 +28,12 @@ export default function Header() {
   const pathname = usePathname()
   const router = useRouter()
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0
+    setHidden(y > 160 && y > prev)
+  })
 
   useEffect(() => {
     window.__lenis?.[open ? "stop" : "start"]()
@@ -53,8 +60,8 @@ export default function Header() {
     <>
       <motion.header
         initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+        animate={{ y: hidden && !open ? "-120%" : 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-5 md:px-10"
       >
         <Link href="/" className="mono text-sm uppercase tracking-widest text-neutral-200 mix-blend-difference">
@@ -72,9 +79,11 @@ export default function Header() {
           <button onClick={() => setOpen(true)} className={pill} aria-expanded={open}>
             {t.nav?.menu}
           </button>
-          <button onClick={() => go("contact")} className="grad-bg rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.04]">
-            {t.nav?.contact}
-          </button>
+          <Magnetic strength={0.25}>
+            <button onClick={() => go("contact")} className="grad-bg rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.04]">
+              {t.nav?.contact}
+            </button>
+          </Magnetic>
         </div>
       </motion.header>
 
