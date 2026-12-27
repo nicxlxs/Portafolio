@@ -13,7 +13,12 @@
     "description": "I am a passionate software engineering student with a strong interest in web development and creating innovative solutions. I love learning new technologies and applying them to challenging projects.",
     "downloadCV": "Download CV",
     "profileAlt": "Profile photo",
-    "cvFileName": "Nicolas_Vera_CV"
+    "cvFileName": "Nicolas_Vera_CV",
+    "stats": {
+      "projects": "Projects",
+      "certs": "Certifications",
+      "tech": "Technologies"
+    }
   },
   "certifications": {
     "title": "Certifications",

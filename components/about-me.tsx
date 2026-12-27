@@ -4,6 +4,16 @@ import { useRef } from "react"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { Download } from "lucide-react"
 import { useTranslations } from "@/contexts/LanguageContext"
+import { projectsData } from "@/lib/projects-data"
+import { certificationsData } from "@/components/certifications"
+import { skillCategories } from "@/components/skills"
+import CountUp from "@/components/count-up"
+
+const STATS = [
+  { key: "projects", value: projectsData.length },
+  { key: "certs", value: Object.values(certificationsData).reduce((n, c) => n + c.certificates.length, 0) },
+  { key: "tech", value: Object.values(skillCategories).reduce((n, c) => n + c.length, 0) },
+] as const
 
 const SOCIAL = [
   { label: "GitHub", href: "https://github.com/nicxlxs" },
@@ -51,6 +61,17 @@ export default function AboutMe() {
               )
             })}
           </p>
+
+          <dl className="mt-16 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
+            {STATS.map((s) => (
+              <div key={s.key}>
+                <dd className="display grad-text text-[clamp(2.4rem,6vw,4.5rem)]">
+                  <CountUp to={s.value} />
+                </dd>
+                <dt className="mono mt-2 text-[11px] uppercase tracking-widest text-neutral-500">{t.aboutMe?.stats?.[s.key]}</dt>
+              </div>
+            ))}
+          </dl>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
