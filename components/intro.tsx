@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
 import { animate, AnimatePresence, motion, useMotionValue, useTransform } from "framer-motion"
+import Image from "next/image"
 import Hero from "@/components/hero"
 
 const IntroContext = createContext(true)
@@ -26,7 +27,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
     setShow(true)
     window.__lenis?.stop()
     const controls = animate(count, 100, {
-      duration: 1.5,
+      duration: 1.1,
       ease: [0.65, 0, 0.35, 1],
       onComplete: () => {
         try {
@@ -69,5 +70,13 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 /** Mounts the hero only once the intro is done so its entrance animation is seen. */
 export function HeroGate() {
   const ready = useContext(IntroContext)
-  return ready ? <Hero /> : <section className="min-h-[100svh]" aria-hidden />
+  if (ready) return <Hero />
+  return (
+    <section className="relative min-h-[100svh]" aria-hidden>
+      {/* Same props as the hero photo, so Next emits the preload link now and the browser reuses the file later */}
+      <div className="invisible absolute h-px w-px overflow-hidden">
+        <Image src="/profile.jpg" alt="" fill priority sizes="460px" />
+      </div>
+    </section>
+  )
 }

@@ -97,7 +97,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setLanguage(language === "es" ? "en" : "es")}
-            aria-label={t.header?.language}
+            aria-label={`${language === "es" ? "EN" : "ES"} — ${t.header?.language}`}
             className={`${pill} mono uppercase`}
           >
             {language === "es" ? "EN" : "ES"}

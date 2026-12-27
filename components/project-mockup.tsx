@@ -13,7 +13,7 @@ const host = (url: string) => {
 }
 
 /** Browser-window mockup that tilts in 3D toward the pointer. */
-export default function ProjectMockup({ project, color }: { project: Project; color: string }) {
+export default function ProjectMockup({ project, color, priority = false }: { project: Project; color: string; priority?: boolean }) {
   const rx = useSpring(useMotionValue(0), { stiffness: 120, damping: 16 })
   const ry = useSpring(useMotionValue(0), { stiffness: 120, damping: 16 })
   const glowX = useMotionValue(50)
@@ -41,7 +41,7 @@ export default function ProjectMockup({ project, color }: { project: Project; co
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={project.title}
+        aria-label={`${project.title} — ${host(project.link)}`}
         style={{ rotateX: rx, rotateY: ry, boxShadow: `0 40px 120px -30px ${color}66, 0 0 0 1px ${color}22` }}
         className="relative block overflow-hidden rounded-xl bg-[#0c0c0c] [transform-style:preserve-3d]"
       >
@@ -56,6 +56,7 @@ export default function ProjectMockup({ project, color }: { project: Project; co
             src={project.image}
             alt={project.title}
             fill
+            priority={priority}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-top transition-transform duration-1000 ease-out hover:scale-[1.04]"
           />

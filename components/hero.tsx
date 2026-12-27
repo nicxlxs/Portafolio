@@ -11,7 +11,8 @@ const ease = [0.22, 1, 0.36, 1] as const
 /** Splits a string into letters that rise from behind a mask, one after another. */
 function RiseText({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
-    <span aria-label={text} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+    <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+      <span className="sr-only">{text}</span>
       {Array.from(text).map((c, i) => (
         <motion.span
           key={i}
@@ -76,7 +77,7 @@ export default function Hero() {
         <motion.div
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-          transition={{ duration: 1.5, ease, delay: 0.3 }}
+          transition={{ duration: 1.3, ease, delay: 0.05 }}
           className="relative h-full w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
         >
           <Image src="/profile.jpg" alt="Nicolás Vera" fill priority sizes="460px" className="object-cover brightness-[0.5] saturate-[1.15] contrast-110" />
@@ -92,7 +93,7 @@ export default function Hero() {
         style={{ opacity: fade }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
+        transition={{ delay: 0.6, duration: 0.9 }}
         className="mono absolute left-5 top-24 z-10 hidden text-xs uppercase leading-relaxed tracking-widest text-neutral-500 md:left-10 md:block"
       >
         <p>{t.hero?.role}</p>
@@ -103,7 +104,7 @@ export default function Hero() {
         style={{ opacity: fade }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 1, ease }}
+        transition={{ delay: 0.7, duration: 0.9, ease }}
         className="mono absolute right-5 top-24 z-10 max-w-[16rem] text-right text-xs uppercase leading-relaxed tracking-widest text-neutral-500 md:right-10"
       >
         {t.hero?.kicker}
@@ -113,18 +114,18 @@ export default function Hero() {
       <motion.div style={{ y: nameY }} className="relative z-10">
         <h1 className="display text-balance text-[clamp(2.4rem,7.4vw,7rem)] text-neutral-100">
           <span className="block">
-            <RiseText text={t.hero?.pre ?? ""} delay={0.9} />
+            <RiseText text={t.hero?.pre ?? ""} delay={0.2} />
           </span>
           <span className="block">
             <motion.span
               initial={{ opacity: 0, filter: "blur(14px)" }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
-              transition={{ delay: 1.5, duration: 1.2, ease }}
+              transition={{ delay: 0.55, duration: 1, ease }}
               className="serif-i grad-text inline-block pr-4 text-[1.08em]"
             >
               {t.hero?.em}
             </motion.span>
-            <RiseText text={t.hero?.post ?? ""} delay={1.4} />
+            <RiseText text={t.hero?.post ?? ""} delay={0.5} />
           </span>
         </h1>
 
@@ -132,7 +133,7 @@ export default function Hero() {
           <motion.button
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 2.2 }}
+            transition={{ delay: 1.1 }}
             onClick={() => scrollToId("about")}
             className="mono group flex items-center gap-3 text-xs uppercase tracking-widest text-neutral-400 transition-colors hover:text-white"
           >
@@ -148,7 +149,7 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 2.2 }}
+            transition={{ delay: 1.1 }}
             className="mono text-xs uppercase tracking-widest text-neutral-600"
           >
             Nicolás Vera Núñez
