@@ -8,6 +8,7 @@ import { certificationsData } from "@/components/certifications"
 import { skillCategories } from "@/components/skills"
 import CountUp from "@/components/count-up"
 import CvViewer from "@/components/cv-viewer"
+import NowCard from "@/components/now-card"
 
 const STATS = [
   { key: "projects", value: projectsData.length },
@@ -93,6 +94,8 @@ export default function AboutMe() {
               </a>
             ))}
           </motion.div>
+
+          <NowCard />
         </div>
       </div>
     </section>

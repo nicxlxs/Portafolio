@@ -156,5 +156,10 @@
     "certs": "Certifications",
     "contact": "Contact",
     "social": "Social"
+  },
+  "now": {
+    "title": "Right now",
+    "push": "commit",
+    "pr": "pull request"
   }
 }
