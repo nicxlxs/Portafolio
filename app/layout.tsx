@@ -10,15 +10,33 @@ import { IntroProvider } from "@/components/intro"
 import ScrollProgress from "@/components/scroll-progress"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, SOCIALS } from "@/lib/site"
 
 const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" })
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
 
 export const metadata: Metadata = {
-  title: "Nicolás Vera — Software Engineer",
-  description: "Portafolio de Nicolás Vera: proyectos, habilidades y certificaciones de ingeniería de software.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: "%s — Nicolás Vera" },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  keywords: ["Nicolás Vera", "portafolio", "ingeniería de software", "desarrollador full stack", "Next.js", "Angular", "IoT"],
+  alternates: { canonical: "/" },
   icons: { icon: "/icon.svg" },
+  openGraph: { type: "website", url: SITE_URL, siteName: SITE_NAME, title: SITE_TITLE, description: SITE_DESCRIPTION, locale: "es_PE" },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true },
+}
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_NAME,
+  url: SITE_URL,
+  jobTitle: "Software Engineering Student",
+  sameAs: SOCIALS,
 }
 
 export const viewport: Viewport = {
@@ -29,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={`dark ${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="grain bg-[#050505] text-neutral-100">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <LanguageProvider>
           <SmoothScroll>
           <IntroProvider>
