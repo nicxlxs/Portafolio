@@ -22,7 +22,7 @@ export const projectsData: Project[] = [
     },
     image: "/projects/cargasafe.png",
     tags: ["Angular", "Java", "PostgreSQL"],
-    link: "https://carga-safe.web.app/",
+    link: "https://cargasafe.web.app/login",
     github: "https://github.com/Los-Parkers-IoT/iot-solutions-development-cargasafe-frontend",
     featured: true
   },
