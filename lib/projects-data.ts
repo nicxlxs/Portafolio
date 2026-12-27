@@ -1,5 +1,6 @@
 export interface Project {
   id: number
+  slug: string
   title: string
   description: {
     es: string
@@ -17,6 +18,7 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: 1,
+    slug: "cargasafe",
     title: "CargaSafe",
     description: {
       es: "Aplicación web para la gestión y monitoreo seguro de cargas, que permite rastrear envíos, controlar su estado y garantizar la integridad durante el transporte.",
@@ -31,6 +33,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 2,
+    slug: "connectly",
     title: "Connectly",
     description: {
       es: "Plataforma de conectividad que facilita la comunicación y colaboración entre usuarios, con interfaz intuitiva y características avanzadas de networking.",
@@ -45,6 +48,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 3,
+    slug: "nutrigain",
     title: "NutriGain",
     description: {
       es: "Aplicación de nutrición y fitness que ayuda a los usuarios a rastrear su ingesta calórica, planificar comidas y alcanzar sus objetivos de salud.",
@@ -59,6 +63,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 53,
+    slug: "geops",
     title: "GeOps",
     description: {
       es: "GeoPS Labs (Geo Publicity Service) es una plataforma web que conecta comercios de productos asiáticos (Corea, Japón y China) con consumidores de Lima Moderna mediante geolocalización y notificaciones web push, ofreciendo promociones relevantes en tiempo real.",
@@ -73,6 +78,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 54,
+    slug: "geoentry",
     title: "GeoEntry",
     description: {
       es: "Sistema IoT de hogar inteligente que se activa cuando te acercas: verifica tu proximidad por geolocalización para abrir la cerradura electrónica y controlar iluminación, temperatura y aromatizadores. Incluye app web, app móvil, API REST y una API edge para dispositivos IoT.",
@@ -85,6 +91,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 4,
+    slug: "smart-garden",
     title: "Smart Garden",
     description: {
       es: "Sistema IoT para el monitoreo y control automático de jardines inteligentes, optimizando riego, temperatura y exposición solar.",
