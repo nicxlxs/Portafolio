@@ -396,8 +396,8 @@ export default function Certifications() {
               }}
               className={`rounded-full border px-5 py-2.5 text-sm transition-colors ${
                 selectedCategory === key
-                  ? "border-white bg-white text-black"
-                  : "border-white/15 text-neutral-400 hover:border-white/40 hover:text-white"
+                  ? "grad-bg border-transparent font-semibold"
+                  : "border-white/15 text-neutral-400 hover:border-[var(--accent)] hover:text-white"
               }`}
             >
               {t.certifications?.categories?.[key]?.title ?? key}
@@ -423,21 +423,21 @@ export default function Certifications() {
                   alt={cert.title}
                   fill
                   sizes="(min-width: 768px) 60vw, 100vw"
-                  className="object-contain grayscale transition-[filter] duration-700 group-hover:grayscale-0"
+                  className="object-contain"
                 />
               </motion.div>
             </AnimatePresence>
 
             <button
               onClick={handlePrevious}
-              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-3 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-black"
+              className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-3 text-white backdrop-blur-md transition-colors hover:bg-[var(--accent)] hover:text-black"
               aria-label={t.certifications?.previousCert}
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               onClick={handleNext}
-              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-3 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-black"
+              className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/15 bg-black/60 p-3 text-white backdrop-blur-md transition-colors hover:bg-[var(--accent)] hover:text-black"
               aria-label={t.certifications?.nextCert}
             >
               <ChevronRight className="h-5 w-5" />
@@ -449,7 +449,7 @@ export default function Certifications() {
               <p className="mono mb-4 text-xs uppercase tracking-widest text-neutral-600">
                 {String(selectedCert + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </p>
-              <h3 className="serif-i text-3xl leading-tight text-neutral-100 md:text-4xl">{cert.title}</h3>
+              <h3 className="serif-i text-3xl leading-tight md:text-4xl grad-text">{cert.title}</h3>
               <dl className="mono mt-6 space-y-2 text-xs uppercase tracking-wider text-neutral-500">
                 {cert.institution && <div>{cert.institution}</div>}
                 <div>{formatDate(cert.date)}</div>
@@ -465,7 +465,7 @@ export default function Certifications() {
                 href={cert.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-neutral-200 transition-colors hover:bg-white hover:text-black"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-neutral-200 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 {t.certifications?.verify} <ExternalLink className="h-4 w-4" />
               </a>

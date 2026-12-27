@@ -47,7 +47,7 @@ export default function Header() {
   }
 
   const pill =
-    "rounded-full border border-white/15 bg-black/80 px-5 py-2.5 text-sm text-neutral-200 backdrop-blur-md transition-colors hover:bg-white hover:text-black"
+    "rounded-full border border-white/15 bg-black/80 px-5 py-2.5 text-sm text-neutral-200 backdrop-blur-md transition-colors hover:bg-[var(--accent)] hover:text-black"
 
   return (
     <>
@@ -72,7 +72,7 @@ export default function Header() {
           <button onClick={() => setOpen(true)} className={pill} aria-expanded={open}>
             {t.nav?.menu}
           </button>
-          <button onClick={() => go("contact")} className="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-transform hover:scale-[1.04]">
+          <button onClick={() => go("contact")} className="grad-bg rounded-full px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.04]">
             {t.nav?.contact}
           </button>
         </div>
@@ -107,7 +107,7 @@ export default function Header() {
                   className="group flex items-baseline gap-4 border-b border-white/10 py-3 text-left md:py-4"
                 >
                   <span className="mono w-8 text-xs text-neutral-600">0{i + 1}</span>
-                  <span className="display text-[clamp(2.6rem,9vw,7rem)] text-neutral-300 transition-all duration-500 group-hover:translate-x-4 group-hover:text-white">
+                  <span className="display text-[clamp(2.6rem,9vw,7rem)] text-neutral-300 transition-all duration-500 group-hover:translate-x-4 group-hover:text-[var(--accent-2)]">
                     {t.nav?.[l.key]}
                   </span>
                 </motion.button>

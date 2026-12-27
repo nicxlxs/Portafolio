@@ -7,7 +7,7 @@ import { useTranslations } from "@/contexts/LanguageContext"
 const EMAIL = "nicolas.vera.nunez.2004@gmail.com"
 
 const field =
-  "w-full border-b border-white/15 bg-transparent py-4 text-lg text-neutral-100 outline-none transition-colors placeholder:text-neutral-600 focus:border-white"
+  "w-full border-b border-white/15 bg-transparent py-4 text-lg text-neutral-100 outline-none transition-colors placeholder:text-neutral-600 focus:border-[var(--accent)]"
 
 export default function Contact() {
   const t = useTranslations()
@@ -46,7 +46,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-            className="serif-i block text-neutral-500"
+            className="serif-i grad-text block"
           >
             {t.contact?.getInTouch}
           </motion.span>
@@ -75,7 +75,7 @@ export default function Contact() {
             </label>
             <button
               type="submit"
-              className="group mt-4 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-medium text-black transition-transform hover:scale-[1.03]"
+              className="grad-bg group mt-4 inline-flex items-center gap-3 rounded-full px-8 py-4 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
               {t.contact?.send}
               <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
@@ -89,7 +89,7 @@ export default function Contact() {
             transition={{ duration: 0.9, delay: 0.2 }}
             className="flex flex-col justify-end gap-3 md:items-end"
           >
-            <a href={`mailto:${EMAIL}`} className="serif-i break-all text-2xl text-neutral-300 underline decoration-white/20 underline-offset-8 transition-colors hover:text-white md:text-right md:text-3xl">
+            <a href={`mailto:${EMAIL}`} className="serif-i break-all text-2xl text-neutral-300 underline decoration-white/20 underline-offset-8 transition-colors hover:text-[var(--accent-2)] md:text-right md:text-3xl">
               {EMAIL}
             </a>
           </motion.div>

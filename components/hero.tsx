@@ -53,6 +53,20 @@ export default function Hero() {
 
   return (
     <section ref={ref} id="hero" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-8 md:px-10">
+      {/* Ambient color */}
+      <motion.div aria-hidden style={{ opacity: fade }} className="pointer-events-none absolute inset-0">
+        <motion.div
+          animate={{ x: [0, 60, -30, 0], y: [0, -40, 30, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-[8%] top-[18%] h-[46vmax] w-[46vmax] rounded-full bg-[#ff5a36]/25 blur-[110px]"
+        />
+        <motion.div
+          animate={{ x: [0, -70, 40, 0], y: [0, 50, -30, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[2%] top-[4%] h-[38vmax] w-[38vmax] rounded-full bg-[#c026d3]/20 blur-[120px]"
+        />
+      </motion.div>
+
       {/* Photo */}
       <motion.div
         onPointerMove={onMove}
@@ -63,11 +77,11 @@ export default function Hero() {
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.5, ease, delay: 0.3 }}
-          className="relative h-full w-full overflow-hidden rounded-[2px]"
+          className="relative h-full w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
         >
-          <Image src="/profile.jpg" alt="Nicolás Vera" fill priority sizes="460px" className="object-cover grayscale brightness-[0.45] contrast-125" />
+          <Image src="/profile.jpg" alt="Nicolás Vera" fill priority sizes="460px" className="object-cover brightness-[0.5] saturate-[1.15] contrast-110" />
           <motion.div style={{ WebkitMaskImage: mask, maskImage: mask }} className="absolute inset-0">
-            <Image src="/profile.jpg" alt="" fill sizes="460px" aria-hidden className="object-cover grayscale brightness-[1.35] contrast-110" />
+            <Image src="/profile.jpg" alt="" fill sizes="460px" aria-hidden className="object-cover brightness-[1.3] saturate-[1.35] contrast-110" />
           </motion.div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/40" />
         </motion.div>
@@ -97,7 +111,7 @@ export default function Hero() {
 
       {/* Headline */}
       <motion.div style={{ y: nameY }} className="relative z-10">
-        <h1 className="display text-balance text-[clamp(2.4rem,7.4vw,7rem)] text-neutral-100 mix-blend-difference">
+        <h1 className="display text-balance text-[clamp(2.4rem,7.4vw,7rem)] text-neutral-100">
           <span className="block">
             <RiseText text={t.hero?.pre ?? ""} delay={0.9} />
           </span>
@@ -106,7 +120,7 @@ export default function Hero() {
               initial={{ opacity: 0, filter: "blur(14px)" }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
               transition={{ delay: 1.5, duration: 1.2, ease }}
-              className="serif-i inline-block pr-4 text-[1.08em] text-neutral-300"
+              className="serif-i grad-text inline-block pr-4 text-[1.08em]"
             >
               {t.hero?.em}
             </motion.span>

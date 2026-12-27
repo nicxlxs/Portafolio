@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { useTranslations } from "@/contexts/LanguageContext"
+import VelocityMarquee from "@/components/velocity-marquee"
 
 const icon = (slug: string, variant = "original") =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${slug}/${slug}-${variant}.svg`
@@ -40,22 +41,21 @@ const skillCategories = {
 const ALL = Object.values(skillCategories).flat()
 
 function Marquee({ reverse = false }: { reverse?: boolean }) {
-  const items = [...ALL, ...ALL]
   return (
-    <div className="marquee overflow-hidden border-y border-white/10 py-5" aria-hidden>
-      <div className="marquee-track flex gap-10" style={reverse ? { animationDirection: "reverse" } : undefined}>
-        {items.map((s, i) => (
+    <div className="border-y border-white/10 py-5">
+      <VelocityMarquee base={reverse ? -0.9 : 0.9}>
+        {ALL.map((s, i) => (
           <span
             key={i}
-            className={`display flex items-center gap-10 whitespace-nowrap text-[clamp(2.4rem,6vw,5.5rem)] ${
-              i % 2 ? "serif-i text-neutral-500" : "text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.35)]"
+            className={`display flex items-center gap-10 pr-10 text-[clamp(2.4rem,6vw,5.5rem)] ${
+              i % 2 ? "serif-i grad-text" : "text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.4)]"
             }`}
           >
             {s.name}
-            <span className="h-2 w-2 rounded-full bg-white/30" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
           </span>
         ))}
-      </div>
+      </VelocityMarquee>
     </div>
   )
 }
@@ -102,11 +102,11 @@ export default function Skills() {
                     <motion.span
                       whileHover={{ y: -4, rotate: ci % 2 ? 2 : -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                      className="group inline-flex cursor-default items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.02] py-2 pl-2.5 pr-5 text-sm text-neutral-300 transition-colors hover:bg-white hover:text-black"
+                      className="group inline-flex cursor-default items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.02] py-2 pl-2.5 pr-5 text-sm text-neutral-300 transition-colors hover:border-transparent hover:bg-[var(--accent)] hover:text-black"
                     >
-                      <span className="flex h-[26px] w-[26px] items-center justify-center rounded-md bg-neutral-200 p-[3px] transition-colors group-hover:bg-neutral-300">
+                      <span className="flex h-[26px] w-[26px] items-center justify-center rounded-md bg-white p-[3px]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={s.icon} alt="" width={20} height={20} loading="lazy" className="h-full w-full object-contain grayscale" />
+                        <img src={s.icon} alt="" width={20} height={20} loading="lazy" className="h-full w-full object-contain" />
                       </span>
                       {s.name}
                     </motion.span>

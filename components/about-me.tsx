@@ -13,9 +13,10 @@ const SOCIAL = [
 
 function Word({ children, range, progress }: { children: string; range: [number, number]; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, range, [0.14, 1])
+  const color = useTransform(progress, range, ["#8a8a8a", "#f5f5f5"])
   return (
     <span className="relative mr-[0.25em] inline-block">
-      <motion.span style={{ opacity }}>{children}</motion.span>
+      <motion.span style={{ opacity, color }}>{children}</motion.span>
     </span>
   )
 }
@@ -62,7 +63,7 @@ export default function AboutMe() {
               href="https://drive.google.com/file/d/1WA1UTFFi9V20dx9rWXzn8hmZeuvtGO8G/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform hover:scale-[1.03]"
+              className="grad-bg group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
             >
               <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               {t.aboutMe?.downloadCV}
@@ -73,7 +74,7 @@ export default function AboutMe() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-white/15 px-6 py-3 text-sm text-neutral-300 transition-colors hover:bg-white hover:text-black"
+                className="rounded-full border border-white/15 px-6 py-3 text-sm text-neutral-300 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 {s.label} ↗
               </a>

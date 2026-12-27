@@ -10,6 +10,8 @@ export interface Project {
   link: string
   github: string
   featured?: boolean
+  /** Accent color of the project scene on the home page */
+  color?: string
 }
 
 export const projectsData: Project[] = [
@@ -24,7 +26,8 @@ export const projectsData: Project[] = [
     tags: ["Angular", "Java", "PostgreSQL"],
     link: "https://cargasafe.web.app/login",
     github: "https://github.com/Los-Parkers-IoT/iot-solutions-development-cargasafe-frontend",
-    featured: true
+    featured: true,
+    color: "#ff7a1a"
   },
   {
     id: 2,
@@ -37,7 +40,8 @@ export const projectsData: Project[] = [
     tags: ["Python", "Tailwind", "MySQL"],
     link: "https://connectly-ywvg.onrender.com/login",
     github: "https://github.com/UPC-SmartGarden-SW56",
-    featured: true
+    featured: true,
+    color: "#22d3ee"
   },
   {
     id: 3,
@@ -50,7 +54,8 @@ export const projectsData: Project[] = [
     tags: ["Angular", "Java", "MySQL"],
     link: "https://front-azl2.vercel.app/",
     github: "https://github.com/UPC-NutriGain",
-    featured: true
+    featured: true,
+    color: "#a3e635"
   },
   {
     id: 53,
@@ -63,7 +68,8 @@ export const projectsData: Project[] = [
     tags: ["Next.js", "TypeScript", "Vercel"],
     link: "https://geops-app-web.vercel.app",
     github: "https://github.com/GeopsEnterprise",
-    featured: true
+    featured: true,
+    color: "#e879f9"
   },
   {
     id: 54,

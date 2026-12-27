@@ -9,7 +9,7 @@ export default function CursorGlow() {
   const y = useMotionValue(-500)
   const sx = useSpring(x, { stiffness: 120, damping: 24, mass: 0.6 })
   const sy = useSpring(y, { stiffness: 120, damping: 24, mass: 0.6 })
-  const bg = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgba(255,255,255,0.07), transparent 65%)`
+  const bg = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgba(255,90,54,0.10), transparent 65%)`
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
