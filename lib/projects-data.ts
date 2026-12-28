@@ -42,7 +42,7 @@ export const projectsData: Project[] = [
     image: "/projects/connectly.png",
     tags: ["Python", "Tailwind", "MySQL"],
     link: "https://connectly-ywvg.onrender.com/login",
-    github: "https://github.com/UPC-SmartGarden-SW56",
+    github: "https://github.com/Connectly-Red-Social",
     featured: true,
     color: "#22d3ee"
   },
@@ -70,7 +70,7 @@ export const projectsData: Project[] = [
       en: "GeoPS Labs (Geo Publicity Service) is a web platform that connects Asian product stores (Korea, Japan and China) with consumers in Lima Moderna through geolocation and web push notifications, delivering relevant promotions in real time."
     },
     image: "/projects/geops.png",
-    tags: ["Next.js", "TypeScript", "Vercel"],
+    tags: ["Angular", "TypeScript", "Java"],
     link: "https://geops-app-web.vercel.app",
     github: "https://github.com/GeopsEnterprise",
     featured: true,
@@ -94,8 +94,8 @@ export const projectsData: Project[] = [
     slug: "smart-garden",
     title: "Smart Garden",
     description: {
-      es: "Sistema IoT para el monitoreo y control automático de jardines inteligentes, optimizando riego, temperatura y exposición solar.",
-      en: "IoT system for monitoring and automatic control of smart gardens, optimizing irrigation, temperature and sun exposure."
+      es: "Plataforma web para aprender hidroponía: cursos en línea, libros y un foro de comunidad, desde principiantes hasta expertos. Busca promover la autosuficiencia en cultivos urbanos y rurales.",
+      en: "Web platform to learn hydroponics: online courses, books and a community forum, from beginners to experts. It aims to promote self-sufficiency in urban and rural growing."
     },
     image: "/projects/smart-garden.png",
     tags: ["Angular", "Java", "MySQL"],
