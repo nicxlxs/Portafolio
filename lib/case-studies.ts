@@ -96,7 +96,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       es: ["Interfaz intuitiva pensada para la comunicación entre usuarios.", "Funciones avanzadas de networking."],
       en: ["Intuitive interface built for user-to-user communication.", "Advanced networking features."],
     },
-    repos: [],
+    repos: [{ name: "Connectly", url: "https://github.com/Connectly-Red-Social/Connectly", lang: "HTML" }],
   },
   nutrigain: {
     academic: true,
@@ -192,8 +192,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
   },
   "smart-garden": {
-    academic: true,
-    role: { es: "Frontend Developer (Angular, Tailwind, REST)", en: "Frontend Developer (Angular, Tailwind, REST)" },
+    role: { es: "Desarrollador Full Stack (proyecto personal)", en: "Full-Stack Developer (personal project)" },
     period: { es: "Agosto – Diciembre 2024", en: "August – December 2024" },
     contributions: {
       es: [
@@ -208,8 +207,18 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
     },
     highlights: {
-      es: ["Monitoreo y control automático de jardines inteligentes.", "Optimiza riego, temperatura y exposición solar."],
-      en: ["Automatic monitoring and control of smart gardens.", "Optimizes irrigation, temperature and sun exposure."],
+      es: [
+        "Nace para brindar conocimientos a personas interesadas en la hidroponía.",
+        "Experiencia de aprendizaje integral: cursos en línea, libros y un foro para la comunidad.",
+        "Pensada para todos los niveles, desde principiantes hasta expertos.",
+        "Promueve la autosuficiencia en cultivos urbanos y rurales.",
+      ],
+      en: [
+        "Built to share knowledge with people interested in hydroponics.",
+        "A complete learning experience: online courses, books and a community forum.",
+        "Designed for every level, from beginners to experts.",
+        "Promotes self-sufficiency in urban and rural growing.",
+      ],
     },
     repos: [
       { name: "smart-garden-frontend", url: "https://github.com/UPC-SmartGarden-SW56/smart-garden-frontend", lang: "TypeScript", note: { es: "Frontend", en: "Frontend" } },
