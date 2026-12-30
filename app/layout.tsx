@@ -20,11 +20,11 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: "%s — Nicolás Vera" },
+  title: { default: SITE_TITLE, template: "%s — Nicolas Vera" },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
-  keywords: ["Nicolás Vera", "portafolio", "ingeniería de software", "desarrollador full stack", "Next.js", "Angular", "IoT"],
+  keywords: ["Nicolas Vera", "portafolio", "ingeniería de software", "desarrollador full stack", "Next.js", "Angular", "IoT"],
   alternates: { canonical: "/" },
   icons: { icon: "/icon.svg" },
   openGraph: { type: "website", url: SITE_URL, siteName: SITE_NAME, title: SITE_TITLE, description: SITE_DESCRIPTION, locale: "es_PE" },

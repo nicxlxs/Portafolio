@@ -78,7 +78,7 @@ export default function Hero() {
           transition={{ duration: 1.3, ease, delay: 0.05 }}
           className="relative h-full w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent)]"
         >
-          <Image src="/profile.jpg" alt="Nicolás Vera" fill priority sizes="460px" className="object-cover brightness-[0.5] saturate-[1.15] contrast-110" />
+          <Image src="/profile.jpg" alt="Nicolas Vera" fill priority sizes="460px" className="object-cover brightness-[0.5] saturate-[1.15] contrast-110" />
           <motion.div style={{ WebkitMaskImage: mask, maskImage: mask }} className="absolute inset-0">
             <Image src="/profile.jpg" alt="" fill sizes="460px" aria-hidden className="object-cover brightness-[1.3] saturate-[1.35] contrast-110" />
           </motion.div>
@@ -153,7 +153,7 @@ export default function Hero() {
             transition={{ delay: 1.1 }}
             className="mono text-xs uppercase tracking-widest text-neutral-600"
           >
-            Nicolás Vera Núñez
+            Nicolas Vera Nuñez
           </motion.p>
         </div>
       </motion.div>

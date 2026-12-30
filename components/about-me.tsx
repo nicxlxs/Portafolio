@@ -18,7 +18,7 @@ const STATS = [
 
 const SOCIAL = [
   { label: "GitHub", href: "https://github.com/nicxlxs" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/nicolas-vera-nu%C3%B1ez" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nicolas-vera-618843459/" },
   { label: "Instagram", href: "https://www.instagram.com/_nixl.vx/" },
 ]
 

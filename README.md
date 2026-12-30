@@ -361,7 +361,7 @@ npm run lint
 - Descripción personal y objetivo profesional
 - Enlaces a redes sociales:
   - [GitHub](https://github.com/nicxlxs)
-  - [LinkedIn](https://www.linkedin.com/in/nicolas-vera-nuñez)
+  - [LinkedIn](https://www.linkedin.com/in/nicolas-vera-618843459/)
   - [Instagram](https://www.instagram.com/_nixl.vx/)
 - Botón de descarga de CV
 
@@ -562,7 +562,7 @@ Edita [`components/projects.tsx`](components/projects.tsx) y agrega objetos al a
 Estudiante de Ingeniería de Software
 
 - 🌐 Portfolio: [tu-portafolio.vercel.app](https://tu-portafolio.vercel.app)
-- 💼 LinkedIn: [nicolas-vera-nuñez](https://www.linkedin.com/in/nicolas-vera-nuñez)
+- 💼 LinkedIn: [nicolas-vera-618843459](https://www.linkedin.com/in/nicolas-vera-618843459/)
 - 🐙 GitHub: [@nicxlxs](https://github.com/nicxlxs)
 - 📸 Instagram: [@_nixl.vx](https://www.instagram.com/_nixl.vx/)
 - 📄 CV: [Descargar](https://drive.google.com/file/d/1KVCXhaGwUcCHTPvhVE2YEs00PdW099HR/view?usp=sharing)
