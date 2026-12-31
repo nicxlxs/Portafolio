@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 import { projectsData } from "@/lib/projects-data"
 
-export const alt = "Proyecto — Nicolás Vera"
+export const alt = "Proyecto — Nicolas Vera"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -25,7 +25,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           color: "#f5f5f5",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, textTransform: "uppercase", color: "#8a8a8a" }}>Nicolás Vera — Case study</div>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, textTransform: "uppercase", color: "#8a8a8a" }}>Nicolas Vera — Case study</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 170, fontWeight: 700, letterSpacing: -7, lineHeight: 0.95 }}>{project?.title ?? "Proyecto"}</div>
           <div style={{ display: "flex", marginTop: 28, fontSize: 36, color: "#b5b5b5" }}>{project?.tags.join("  ·  ")}</div>

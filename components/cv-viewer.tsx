@@ -7,10 +7,8 @@ import { Download, Eye } from "lucide-react"
 import { useTranslations } from "@/contexts/LanguageContext"
 import Magnetic from "@/components/magnetic"
 
-const CV_ID = "1WA1UTFFi9V20dx9rWXzn8hmZeuvtGO8G"
-export const CV_VIEW_URL = `https://drive.google.com/file/d/${CV_ID}/view?usp=sharing`
-export const CV_PREVIEW_URL = `https://drive.google.com/file/d/${CV_ID}/preview`
-export const CV_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${CV_ID}`
+// Served from public/: replace that file to publish a new version of the CV
+export const CV_VIEW_URL = "/Nicolas_Vera_CV.pdf"
 
 /** "Ver CV" opens the PDF inside the page; "Descargar CV" saves it. */
 export default function CvViewer() {
@@ -18,7 +16,12 @@ export default function CvViewer() {
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  // Most mobile browsers cannot render a PDF inside an iframe
+  const [canEmbed, setCanEmbed] = useState(true)
+  useEffect(() => {
+    setMounted(true)
+    setCanEmbed(navigator.pdfViewerEnabled ?? true)
+  }, [])
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -55,7 +58,8 @@ export default function CvViewer() {
         </button>
       </Magnetic>
       <a
-        href={CV_DOWNLOAD_URL}
+        href={CV_VIEW_URL}
+        download
         className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-neutral-200 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-2)]"
       >
         <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -97,14 +101,24 @@ export default function CvViewer() {
                 </div>
               </div>
               <div className="relative flex-1 bg-neutral-900">
-                {!loaded && <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-500">{t.aboutMe?.loadingCV}</div>}
-                <iframe
-                  src={CV_PREVIEW_URL}
-                  title={t.aboutMe?.viewCV}
-                  onLoad={() => setLoaded(true)}
-                  className={`h-full w-full transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
-                  allow="fullscreen"
-                />
+                {canEmbed ? (
+                  <>
+                    {!loaded && <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-500">{t.aboutMe?.loadingCV}</div>}
+                    <iframe
+                      src={CV_VIEW_URL}
+                      title={t.aboutMe?.viewCV}
+                      onLoad={() => setLoaded(true)}
+                      className={`h-full w-full transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+                      allow="fullscreen"
+                    />
+                  </>
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <a href={CV_VIEW_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black">
+                      {t.aboutMe?.openNewTab} ↗
+                    </a>
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>
