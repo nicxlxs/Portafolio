@@ -52,7 +52,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
             transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#050505] p-5 md:p-10"
           >
-            <p className="mono text-xs uppercase tracking-widest text-neutral-500">Nicolás Vera — Portfolio</p>
+            <p className="mono text-xs uppercase tracking-widest text-neutral-500">Nicolas Vera — Portfolio</p>
             <div className="flex items-end justify-between">
               <motion.span className="display text-[clamp(5rem,20vw,16rem)] text-neutral-100">{label}</motion.span>
               <motion.span exit={{ opacity: 0 }} className="serif-i grad-text pb-6 text-3xl md:text-5xl">
